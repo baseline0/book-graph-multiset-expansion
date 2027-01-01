@@ -1,7 +1,9 @@
 """Finite witnesses for guarded label accounting and its implementation boundary."""
 
+import json
 from collections import Counter
 from itertools import product
+from pathlib import Path
 
 import pytest
 
@@ -76,3 +78,12 @@ def test_unmapped_port_is_rejected_without_mutation() -> None:
         expand_with_tentacles(graph, "v", rule, prefix="p")
     assert graph.nodes == {"v": Counter(a=2)}
     assert graph.edges == [edge]
+
+
+def test_guarded_theorem_receipt_matches_source() -> None:
+    from scripts.book_trace import validate_receipt
+
+    root = Path(__file__).resolve().parents[2]
+    receipt = json.loads((root / "trace/receipts/guarded-conservation.json").read_text())
+    source = (root / "lean/BookProofs/GuardedConservation.lean").read_text()
+    validate_receipt(receipt, source, "BookProofs.GuardedConservation", "BookProofs.guarded_preserves_total")

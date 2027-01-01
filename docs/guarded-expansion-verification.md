@@ -15,6 +15,8 @@ If `A ≤ G` the total is at most `O + M`. If `G ≤ A` it is at least
 - `BookProofs.guarded_preserves_total`, `guarded_contractive` and
   `guarded_expansive` in `lean/BookProofs/GuardedConservation.lean` prove
   the pointwise arithmetic statements for arbitrary alphabets.
+- The [replay receipt](../trace/receipts/guarded-conservation.json) records a
+  clean build, fresh replay and axiom inspection for `guarded_preserves_total`.
 - The Lean model represents multiplicities as natural-number functions.
   It does not formalize the graph mutation, port map, freshness or Python
   execution. The earlier CH4-E02 theorem covers exact-label replacement.

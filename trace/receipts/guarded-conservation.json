@@ -1,0 +1,118 @@
+{
+  "content": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration": "BookProofs.guarded_preserves_total",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.GuardedConservation",
+    "origin_module": "BookProofs.GuardedConservation",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "59d62baa3e4bd1dfa9a1d6ab588b6e99a0fbab0d",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "6103395479bd9ceb96d5f69845589567fc47584570bb50e22cda014141f881f2",
+    "statement": "@BookProofs.guarded_preserves_total : \u2200 {\u03b1 : Type} (outside target guard inserted : BookProofs.Multiset \u03b1),\n  guard.le target \u2192 inserted = guard \u2192 BookProofs.guardedTotal outside target guard inserted = outside.add target",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "9dfa278548646992c71bd71c5681954b438b7ea81433187f4eb52d9c45689daf",
+  "generated_at": "2027-01-01T18:17:04.156455+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "59d62baa3e4bd1dfa9a1d6ab588b6e99a0fbab0d\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (3 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.guarded_preserves_total : \u2200 {\u03b1 : Type} (outside target guard inserted : BookProofs.Multiset \u03b1),\n  guard.le target \u2192 inserted = guard \u2192 BookProofs.guardedTotal outside target guard inserted = outside.add target\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.guarded_preserves_total' depends on axioms: [propext, Quot.sound]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "59d62baa3e4bd1dfa9a1d6ab588b6e99a0fbab0d\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}
