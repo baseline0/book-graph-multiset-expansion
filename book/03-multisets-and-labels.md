@@ -9,6 +9,7 @@ In Chapter 2 we saw that collapsing adjacent nodes eventually reduces a connecte
 Let $\Sigma$ be a finite alphabet of element symbols. A **multiset** over $\Sigma$ is a function
 $$M : \Sigma \to \mathbb{N}$$
 assigning a finite multiplicity $M(a) \in \mathbb{N}$ to each symbol $a \in \Sigma$. Multiset union (sum) $\uplus$ adds multiplicities pointwise:
+<!-- eq:CH3-E01 -->
 $$(M_1 \uplus M_2)(a) = M_1(a) + M_2(a).$$
 
 For a finite multiset-labelled graph $G = (V, E, \mu)$ with vertex labelling $\mu : V \to \mathcal{M}(\Sigma)$, the **total label multiset** of $G$ is the multiset sum over all vertices:
@@ -24,6 +25,7 @@ Before introducing guarded productions and boundary tentacles in Chapter 4, we i
 > Let $v \in V(G)$ be a vertex labelled by multiset $M = \mu(v)$. Suppose an expansion rule $r$ replaces $v$ with a subgraph $H = (V_H, E_H)$ equipped with vertex labels $\ell : V_H \to \mathcal{M}(\Sigma)$ that **partition** $M$:
 > $$\sum_{w \in V_H} \ell(w) = M.$$
 > Let $G'$ be the resulting graph with $V(G') = (V(G) \setminus \{v\}) \sqcup V_H$ and $\mu'(u) = \mu(u)$ for $u \in V(G) \setminus \{v\}$, $\mu'(w) = \ell(w)$ for $w \in V_H$. Then the total multiset of labels in the graph is unchanged:
+> <!-- eq:CH3-E02 -->
 > $$L(G') = L(G).$$
 
 *Proof.* Split the vertex sum of $G$ at $v$, and split the vertex sum of $G'$ into the untouched vertices $V(G) \setminus \{v\}$ and the inserted vertices $V_H$:

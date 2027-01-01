@@ -1,0 +1,83 @@
+"""Hermetic checks for the book's trace contract."""
+
+import pytest
+
+from scripts.book_trace import (
+    build_registry,
+    equation,
+    python_line,
+    reference,
+    render_json,
+    safe_path,
+    sha256,
+    validate_literature,
+    validate_markers,
+)
+
+
+def test_equation_requires_unique_marker_and_display():
+    text = "intro\n<!-- eq:CH3-E01 -->\n> $$x=y$$\n"
+    assert equation(text, "CH3-E01") == ("$$x=y$$", 3)
+    with pytest.raises(ValueError, match="exactly one"):
+        equation(text + text, "CH3-E01")
+    with pytest.raises(ValueError, match="no display"):
+        equation("<!-- eq:CH3-E01 -->\nprose", "CH3-E01")
+
+
+@pytest.mark.parametrize("path", ["../secret", "/tmp/file", "a/../b", "./x", ""])
+def test_paths_must_be_repository_relative(path):
+    with pytest.raises(ValueError, match="unsafe"):
+        safe_path(path)
+
+
+def test_references_resolve_without_executing_source():
+    source = "raise RuntimeError()\nclass C:\n    def f(self):\n        pass\n"
+    assert python_line(source, "C.f") == 3
+    ref = reference("a.py:C.f", "python", {"a.py": source})
+    assert ref["sha256"] == sha256(source)
+    assert ref["line"] == 3
+    assert reference("a.lean:proof", "lean", {"a.lean": "\ntheorem proof : True := by trivial\n"})["line"] == 2
+    with pytest.raises(ValueError, match="missing"):
+        python_line(source, "C.missing")
+
+
+def test_registry_rejects_duplicate_ids_and_missing_scope():
+    entry = {"id": "CH3-E01", "chapter": "chapter.md", "python": ["a.py:f"], "scope": "bounded"}
+    sources = {"chapter.md": "<!-- eq:CH3-E01 -->\n$$x=y$$", "a.py": "def f(): pass"}
+
+    def factory(latex, identifier, chapter, line, digest):
+        return {"latex": latex}
+
+    data = build_registry([entry], sources, factory)
+    assert data["equations"][0]["references"]["python"][0]["line"] == 1
+    assert render_json(data) == render_json(build_registry([entry], sources, factory))
+    with pytest.raises(ValueError, match="duplicate"):
+        build_registry([entry, entry], sources, factory)
+    with pytest.raises(ValueError, match="scope"):
+        build_registry([{**entry, "scope": ""}], sources, factory)
+
+
+def test_literature_requires_registered_source_and_license():
+    seeds = [{"citation_key": "paper"}]
+    row = {
+        "record_id": "r",
+        "latex": "$$x$$",
+        "source": {"paper_id": "paper", "source_sha256": "a" * 64, "licence": "CC-BY-4.0"},
+    }
+    validate_literature([row], seeds)
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_literature([row, row], seeds)
+    with pytest.raises(ValueError, match="licence"):
+        validate_literature([{**row, "source": {**row["source"], "licence": "unknown"}}], seeds)
+    with pytest.raises(ValueError, match="digest"):
+        validate_literature([{**row, "source": {**row["source"], "source_sha256": ""}}], seeds)
+
+
+def test_markers_must_be_registered_in_their_chapter():
+    entries = [{"chapter": "book/a.md", "id": "CH3-E01"}]
+    chapters = {"book/a.md": "<!-- eq:CH3-E01 -->\n$$x$$"}
+    validate_markers(chapters, entries)
+    with pytest.raises(ValueError, match="unregistered"):
+        validate_markers({**chapters, "book/b.md": "<!-- eq:CH3-E02 -->"}, entries)
+    with pytest.raises(ValueError, match="missing"):
+        validate_markers({}, entries)

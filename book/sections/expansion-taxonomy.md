@@ -32,6 +32,7 @@ Coverage asks whether the operator touches every element of $M$ or only a select
 
 Coverage is orthogonal to conservation: a selective rule can be conservative if untouched elements pass through unchanged, or contractive if they are dropped. Separating selection from action:
 
+<!-- eq:CH3-E03 -->
 $$O_P(M) = \biguplus_{a \in M} \begin{cases} O(a) & \text{if } P(a) \\ \{a\} & \text{otherwise.} \end{cases}$$
 
 ---

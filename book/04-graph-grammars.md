@@ -20,6 +20,11 @@ A **hybrid expansion production** is a triple $p = (M_{\text{guard}}, H, \beta)$
 2. $H = (V_H, E_H, \mu_H)$ is the **inserted subgraph** with local multiset assignments $\mu_H : V_H \to \mathcal{M}(\Sigma)$, and
 3. $\beta : P \to V_H$ is the **tentacle attachment map** specifying which vertex in $H$ inherits each external boundary tentacle of $v$.
 
+Eligibility requires the pointwise guard condition.
+
+<!-- eq:CH4-E01 -->
+$$M_{\text{guard}} \subseteq \mu(v).$$
+
 ### Rewriting Step ($G \Rightarrow_p G'$)
 
 When $p = (M_{\text{guard}}, H, \beta)$ fires on a vertex $v \in V$:
@@ -28,6 +33,11 @@ When $p = (M_{\text{guard}}, H, \beta)$ fires on a vertex $v \in V$:
 3. **Reconnect tentacles:** Every external edge incident to $v$ on boundary port $j \in P$ is reattached to $\beta(j) \in V_H$.
 
 > **Design separation:** The multiset $\mu(v)$ decides *which* production is eligible, while $\beta$ decides *how* the subgraph wires into the surrounding graph.
+
+The attachment map has the following type.
+
+<!-- eq:CH4-E03 -->
+$$\beta : P \to V_H.$$
 
 ---
 
@@ -56,6 +66,7 @@ Notice:
 
 ### Invariant 1 (Multiset Conservation)
 If a production $p = (M_{\text{guard}}, H, \beta)$ satisfies $\sum_{w \in V_H} \mu_H(w) = M_{\text{guard}}$ (a **conservative partition**), then every rewrite step $G \Rightarrow_p G'$ preserves the global multiset sum:
+<!-- eq:CH4-E02 -->
 $$\sum_{w \in V(G')} \mu'(w) = \sum_{v \in V(G)} \mu(v).$$
 
 *Proof sketch.* Replacing $v$ removes $\mu(v)$ and adds $(\mu(v) - M_{\text{guard}}) + \sum_{w \in V_H} \mu_H(w) = \mu(v)$. $\square$

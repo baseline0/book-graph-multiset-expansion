@@ -1,0 +1,301 @@
+{
+  "equations": [
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$(M_1 \\uplus M_2)(a) = M_1(a) + M_2(a).$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH3-E01",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/03-multisets-and-labels.md",
+          "licence": null,
+          "line": 13,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "8dde0be53237f359a3cbc47da2fa81f8b43c6e83bbe244ea4b448cafe643e9dd",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH3-E01",
+      "references": {
+        "lean": [],
+        "python": [
+          {
+            "line": 65,
+            "path": "examples/operators.py",
+            "sha256": "e2e02c15978671078bf32c6f0637767cbae9f31547b2e6e1c184381052e6d534",
+            "symbol": "MultisetOperator.apply"
+          }
+        ],
+        "tests": [
+          {
+            "line": 10,
+            "path": "tests/unit/test_operators.py",
+            "sha256": "f6c87b0eed086ac10b8dd4a6897ceb99d971611065190ffe2e972c4b9429cc68",
+            "symbol": "test_duplicate_labels_behave_as_multiset_not_set"
+          }
+        ]
+      },
+      "scope": "Pointwise sum underlies Counter arithmetic."
+    },
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$L(G') = L(G).$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH3-E02",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/03-multisets-and-labels.md",
+          "licence": null,
+          "line": 29,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "8dde0be53237f359a3cbc47da2fa81f8b43c6e83bbe244ea4b448cafe643e9dd",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH3-E02",
+      "references": {
+        "lean": [
+          {
+            "line": 123,
+            "path": "lean/BookProofs/Conservation.lean",
+            "sha256": "2f42ac8210931096dfff51eefa6be26e597ebd4ee623b7bef26c62167511dcc9",
+            "symbol": "expansion_preserves_total_label"
+          }
+        ],
+        "python": [
+          {
+            "line": 45,
+            "path": "examples/hybrid_hrg_expansion.py",
+            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "symbol": "HybridGraph.total_multiset"
+          }
+        ],
+        "tests": [
+          {
+            "line": 10,
+            "path": "tests/unit/test_local_multiset_conservation.py",
+            "sha256": "eecbaaf3928de84ece9b4e0fc3fd7b6da20d30361ce762bcdfb23d9147a1d797",
+            "symbol": "test_local_allocation_implies_global_multiset_conservation"
+          }
+        ]
+      },
+      "scope": "Lean assumes target label equals rule LHS; residual handling is outside this theorem."
+    },
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$O_P(M) = \\biguplus_{a \\in M} \\begin{cases} O(a) & \\text{if } P(a) \\\\ \\{a\\} & \\text{otherwise.} \\end{cases}$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH3-E03",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/sections/expansion-taxonomy.md",
+          "licence": null,
+          "line": 36,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "278f7a2edc327893d0d2b2318501125f1a303eed0f49b6ebc1a8c66f432761c4",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH3-E03",
+      "references": {
+        "lean": [],
+        "python": [
+          {
+            "line": 65,
+            "path": "examples/operators.py",
+            "sha256": "e2e02c15978671078bf32c6f0637767cbae9f31547b2e6e1c184381052e6d534",
+            "symbol": "MultisetOperator.apply"
+          }
+        ],
+        "tests": [
+          {
+            "line": 31,
+            "path": "tests/unit/test_operators.py",
+            "sha256": "f6c87b0eed086ac10b8dd4a6897ceb99d971611065190ffe2e972c4b9429cc68",
+            "symbol": "test_selective_copy_preserves_untouched_elements_as_conservative"
+          }
+        ]
+      },
+      "scope": "The implementation uses multiplicity-weighted element outputs."
+    },
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$M_{\\text{guard}} \\subseteq \\mu(v).$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH4-E01",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/04-graph-grammars.md",
+          "licence": null,
+          "line": 26,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH4-E01",
+      "references": {
+        "lean": [],
+        "python": [
+          {
+            "line": 52,
+            "path": "examples/hybrid_hrg_expansion.py",
+            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "symbol": "expand_with_tentacles"
+          }
+        ],
+        "tests": [
+          {
+            "line": 21,
+            "path": "tests/unit/test_hybrid_hrg_expansion.py",
+            "sha256": "af16fe1871a9a41cdedc565e758e6108f019a1aaba854dbf35e32fa6cbab4879",
+            "symbol": "test_hybrid_expansion_reconnects_tentacles_and_conserves_multiset"
+          }
+        ]
+      },
+      "scope": "Guard eligibility is checked before rewriting."
+    },
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$\\sum_{w \\in V(G')} \\mu'(w) = \\sum_{v \\in V(G)} \\mu(v).$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH4-E02",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/04-graph-grammars.md",
+          "licence": null,
+          "line": 70,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH4-E02",
+      "references": {
+        "lean": [
+          {
+            "line": 123,
+            "path": "lean/BookProofs/Conservation.lean",
+            "sha256": "2f42ac8210931096dfff51eefa6be26e597ebd4ee623b7bef26c62167511dcc9",
+            "symbol": "expansion_preserves_total_label"
+          }
+        ],
+        "python": [
+          {
+            "line": 30,
+            "path": "examples/hybrid_hrg_expansion.py",
+            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "symbol": "Production.is_conservative"
+          },
+          {
+            "line": 52,
+            "path": "examples/hybrid_hrg_expansion.py",
+            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "symbol": "expand_with_tentacles"
+          }
+        ],
+        "tests": [
+          {
+            "line": 54,
+            "path": "tests/unit/test_local_multiset_conservation.py",
+            "sha256": "eecbaaf3928de84ece9b4e0fc3fd7b6da20d30361ce762bcdfb23d9147a1d797",
+            "symbol": "test_non_conservative_rule_fails_local_check_and_breaks_conservation"
+          }
+        ]
+      },
+      "scope": "Lean covers exact replacement; Python also carries residual labels to the anchor."
+    },
+    {
+      "formula": {
+        "canonical_srepr": null,
+        "concept_tags": [],
+        "context": "",
+        "expr_hash": null,
+        "latex": "$$\\beta : P \\to V_H.$$",
+        "normalized": false,
+        "parse_error": null,
+        "record_id": "CH4-E03",
+        "schema_version": 1,
+        "source": {
+          "arxiv_id": null,
+          "env": null,
+          "file": "book/04-graph-grammars.md",
+          "licence": null,
+          "line": 40,
+          "paper_id": "book-graph-multiset-expansion",
+          "path": null,
+          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "url": null
+        },
+        "sympy_str": null
+      },
+      "id": "CH4-E03",
+      "references": {
+        "lean": [],
+        "python": [
+          {
+            "line": 52,
+            "path": "examples/hybrid_hrg_expansion.py",
+            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "symbol": "expand_with_tentacles"
+          }
+        ],
+        "tests": [
+          {
+            "line": 21,
+            "path": "tests/unit/test_hybrid_hrg_expansion.py",
+            "sha256": "af16fe1871a9a41cdedc565e758e6108f019a1aaba854dbf35e32fa6cbab4879",
+            "symbol": "test_hybrid_expansion_reconnects_tentacles_and_conserves_multiset"
+          }
+        ]
+      },
+      "scope": "Boundary rewiring is tested in Python; no Lean rewiring theorem is claimed."
+    }
+  ],
+  "schema_version": 1
+}

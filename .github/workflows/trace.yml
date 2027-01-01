@@ -1,0 +1,31 @@
+name: equation-trace
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: baseline0/math-trace
+          ref: f81e418f6b2cd0d6ac608cf3eb2e6f286509e556
+          path: .trace-deps/math-trace
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Check generated trace records
+        env:
+          MATH_TRACE_ROOT: .trace-deps/math-trace
+        run: |
+          uv run --project "$MATH_TRACE_ROOT" --frozen python -m scripts.trace_cli check
+          uv run --project "$MATH_TRACE_ROOT" --frozen python -m unittest discover -s tests/trace

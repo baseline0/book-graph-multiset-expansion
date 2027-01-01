@@ -1,0 +1,79 @@
+[
+  {
+    "id": "CH3-E01",
+    "chapter": "book/03-multisets-and-labels.md",
+    "python": [
+      "examples/operators.py:MultisetOperator.apply"
+    ],
+    "lean": [],
+    "tests": [
+      "tests/unit/test_operators.py:test_duplicate_labels_behave_as_multiset_not_set"
+    ],
+    "scope": "Pointwise sum underlies Counter arithmetic."
+  },
+  {
+    "id": "CH3-E02",
+    "chapter": "book/03-multisets-and-labels.md",
+    "python": [
+      "examples/hybrid_hrg_expansion.py:HybridGraph.total_multiset"
+    ],
+    "lean": [
+      "lean/BookProofs/Conservation.lean:expansion_preserves_total_label"
+    ],
+    "tests": [
+      "tests/unit/test_local_multiset_conservation.py:test_local_allocation_implies_global_multiset_conservation"
+    ],
+    "scope": "Lean assumes target label equals rule LHS; residual handling is outside this theorem."
+  },
+  {
+    "id": "CH3-E03",
+    "chapter": "book/sections/expansion-taxonomy.md",
+    "python": [
+      "examples/operators.py:MultisetOperator.apply"
+    ],
+    "lean": [],
+    "tests": [
+      "tests/unit/test_operators.py:test_selective_copy_preserves_untouched_elements_as_conservative"
+    ],
+    "scope": "The implementation uses multiplicity-weighted element outputs."
+  },
+  {
+    "id": "CH4-E01",
+    "chapter": "book/04-graph-grammars.md",
+    "python": [
+      "examples/hybrid_hrg_expansion.py:expand_with_tentacles"
+    ],
+    "lean": [],
+    "tests": [
+      "tests/unit/test_hybrid_hrg_expansion.py:test_hybrid_expansion_reconnects_tentacles_and_conserves_multiset"
+    ],
+    "scope": "Guard eligibility is checked before rewriting."
+  },
+  {
+    "id": "CH4-E02",
+    "chapter": "book/04-graph-grammars.md",
+    "python": [
+      "examples/hybrid_hrg_expansion.py:Production.is_conservative",
+      "examples/hybrid_hrg_expansion.py:expand_with_tentacles"
+    ],
+    "lean": [
+      "lean/BookProofs/Conservation.lean:expansion_preserves_total_label"
+    ],
+    "tests": [
+      "tests/unit/test_local_multiset_conservation.py:test_non_conservative_rule_fails_local_check_and_breaks_conservation"
+    ],
+    "scope": "Lean covers exact replacement; Python also carries residual labels to the anchor."
+  },
+  {
+    "id": "CH4-E03",
+    "chapter": "book/04-graph-grammars.md",
+    "python": [
+      "examples/hybrid_hrg_expansion.py:expand_with_tentacles"
+    ],
+    "lean": [],
+    "tests": [
+      "tests/unit/test_hybrid_hrg_expansion.py:test_hybrid_expansion_reconnects_tentacles_and_conserves_multiset"
+    ],
+    "scope": "Boundary rewiring is tested in Python; no Lean rewiring theorem is claimed."
+  }
+]

@@ -61,3 +61,14 @@ publish-preview: build-site
 
 # Run all local verification gates
 check: lint test check-bib test-widgets lean-check
+
+# Equation trace tools use a sibling math-trace checkout.
+math_trace_root := env_var_or_default("MATH_TRACE_ROOT", "../math-trace")
+trace-sync:
+    uv run --project "{{math_trace_root}}" --frozen python -m scripts.trace_cli sync
+
+trace-check:
+    uv run --project "{{math_trace_root}}" --frozen python -m scripts.trace_cli check
+
+trace-report:
+    uv run --project "{{math_trace_root}}" --frozen python -m scripts.trace_cli report
