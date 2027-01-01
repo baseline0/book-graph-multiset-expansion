@@ -84,7 +84,7 @@
           {
             "line": 45,
             "path": "examples/hybrid_hrg_expansion.py",
-            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "sha256": "c486a02e37ad03b1e525bda8a50d21b3c26220cc5351b26fdcaf644be3c24f14",
             "symbol": "HybridGraph.total_multiset"
           }
         ],
@@ -164,7 +164,7 @@
           "line": 26,
           "paper_id": "book-graph-multiset-expansion",
           "path": null,
-          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "source_sha256": "bf5b2077f1473f9c3f1c6d00fa231f2f9bd1ac32aec84091d3b3867e3a1a8555",
           "url": null
         },
         "sympy_str": null
@@ -176,7 +176,7 @@
           {
             "line": 52,
             "path": "examples/hybrid_hrg_expansion.py",
-            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "sha256": "c486a02e37ad03b1e525bda8a50d21b3c26220cc5351b26fdcaf644be3c24f14",
             "symbol": "expand_with_tentacles"
           }
         ],
@@ -210,7 +210,7 @@
           "line": 70,
           "paper_id": "book-graph-multiset-expansion",
           "path": null,
-          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "source_sha256": "bf5b2077f1473f9c3f1c6d00fa231f2f9bd1ac32aec84091d3b3867e3a1a8555",
           "url": null
         },
         "sympy_str": null
@@ -229,13 +229,13 @@
           {
             "line": 30,
             "path": "examples/hybrid_hrg_expansion.py",
-            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "sha256": "c486a02e37ad03b1e525bda8a50d21b3c26220cc5351b26fdcaf644be3c24f14",
             "symbol": "Production.is_conservative"
           },
           {
             "line": 52,
             "path": "examples/hybrid_hrg_expansion.py",
-            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "sha256": "c486a02e37ad03b1e525bda8a50d21b3c26220cc5351b26fdcaf644be3c24f14",
             "symbol": "expand_with_tentacles"
           }
         ],
@@ -269,7 +269,7 @@
           "line": 40,
           "paper_id": "book-graph-multiset-expansion",
           "path": null,
-          "source_sha256": "ef5d392b5529588a231ffe1357b7fd913c8d69ee81fdfabeb988b426597ca840",
+          "source_sha256": "bf5b2077f1473f9c3f1c6d00fa231f2f9bd1ac32aec84091d3b3867e3a1a8555",
           "url": null
         },
         "sympy_str": null
@@ -281,7 +281,7 @@
           {
             "line": 52,
             "path": "examples/hybrid_hrg_expansion.py",
-            "sha256": "e076ef23711e200ed2a43e48f5267185bc5da440a9c2b56744558c1ca38d3a03",
+            "sha256": "c486a02e37ad03b1e525bda8a50d21b3c26220cc5351b26fdcaf644be3c24f14",
             "symbol": "expand_with_tentacles"
           }
         ],
