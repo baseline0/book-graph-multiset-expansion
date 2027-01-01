@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Run example verification tests
+        run: PYTHONPATH=. uv run --with pytest pytest tests/unit -q
+      - name: Run Chapter 4 companion example
+        run: PYTHONPATH=. uv run python examples/hybrid_hrg_expansion.py
+      - name: Validate CITATION.cff YAML
+        run: uv run --with pyyaml python -c "import yaml; from pathlib import Path; d = yaml.safe_load(Path('CITATION.cff').read_text()); assert d['title'] and d['license'] == 'CC-BY-4.0'"

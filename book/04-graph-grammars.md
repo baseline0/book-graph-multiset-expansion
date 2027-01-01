@@ -1,5 +1,78 @@
-# 4. Node- and Hyperedge-Replacement Graph Grammars
+# 4. Hybrid Multiset-Guarded Graph Grammars
 
-- Node-replacement (NLC) vs. hyperedge-replacement (HRG) attachment
-- Multiset-valued productions $L \to R$
-- Confluence, termination, and deterministic vs. non-deterministic derivation trees
+This chapter locks in the book's core rewriting model: **HRG-style boundary tentacles** handle external graph reconnection, while **multiset labels act as an NLC-style production guard**.
+
+---
+
+## 4.1 Formal Definition
+
+Let $\Sigma$ be a finite alphabet of element symbols, and let $\mathcal{M}(\Sigma) = \mathbb{N}^\Sigma$ denote the set of finite multisets over $\Sigma$.
+
+A **multiset-labelled graph with boundary ports** is a tuple:
+$$G = (V, E, \mu, \partial)$$
+where:
+- $(V, E)$ is a finite undirected (or directed) graph,
+- $\mu : V \to \mathcal{M}(\Sigma)$ assigns a multiset to each vertex, and
+- $\partial : E \to (V \times P) \times (V \times P)$ (or an explicit port map on each vertex $v$) tracks **boundary tentacles** $P = \{1, \dots, k\}$ where external edges attach.
+
+A **hybrid expansion production** is a triple $p = (M_{\text{guard}}, H, \beta)$ where:
+1. $M_{\text{guard}} \in \mathcal{M}(\Sigma)$ is the **multiset guard** (eligibility condition: $p$ can fire at $v$ iff $M_{\text{guard}} \subseteq \mu(v)$),
+2. $H = (V_H, E_H, \mu_H)$ is the **inserted subgraph** with local multiset assignments $\mu_H : V_H \to \mathcal{M}(\Sigma)$, and
+3. $\beta : P \to V_H$ is the **tentacle attachment map** specifying which vertex in $H$ inherits each external boundary tentacle of $v$.
+
+### Rewriting Step ($G \Rightarrow_p G'$)
+
+When $p = (M_{\text{guard}}, H, \beta)$ fires on a vertex $v \in V$:
+1. **Consume guard:** Compute the residual multiset $M_{\text{rem}} = \mu(v) - M_{\text{guard}}$.
+2. **Replace & insert:** Remove $v$ and insert a fresh copy of $H$. Assign $M_{\text{rem}}$ to the designated root/anchor vertex $r = \beta(1)$ (or keep $v$ as the anchor carrying $M_{\text{rem}}$).
+3. **Reconnect tentacles:** Every external edge incident to $v$ on boundary port $j \in P$ is reattached to $\beta(j) \in V_H$.
+
+> **Design separation:** The multiset $\mu(v)$ decides *which* production is eligible, while $\beta$ decides *how* the subgraph wires into the surrounding graph.
+
+---
+
+## 4.2 Worked Example: Expanding a Root Node into a Bridged Motif
+
+Suppose $v_0$ sits between two external neighbors $u_{\text{in}}$ (attached at port `in`) and $u_{\text{out}}$ (attached at port `out`), with:
+$$\mu(v_0) = \{a^2, b, c\}$$
+
+Consider a production $p$ with guard $M_{\text{guard}} = \{a, b\}$, inserting a 2-vertex bridge $H = (\{x, y\}, \{(x, y)\})$ with $\mu_H(x) = \{a\}$, $\mu_H(y) = \{b\}$, and tentacle map $\beta(\text{in}) = x$, $\beta(\text{out}) = y$:
+
+```text
+Before:
+  u_in --[in]-- ( v0 : {a,a,b,c} ) --[out]-- u_out
+
+Fire p (guard {a,b} <= {a,a,b,c}, remainder {a,c} stays on anchor x):
+  u_in --[in]-- ( x : {a,a,c} ) --- ( y : {b} ) --[out]-- u_out
+```
+
+Notice:
+- Total multiset count across the graph is conserved: $\{a, a, c\} \uplus \{b\} = \{a^2, b, c\}$.
+- External connectivity between $u_{\text{in}}$ and $u_{\text{out}}$ is preserved through the new edge $(x, y)$ via $\beta$.
+
+---
+
+## 4.3 Two Core Invariants
+
+### Invariant 1 (Multiset Conservation)
+If a production $p = (M_{\text{guard}}, H, \beta)$ satisfies $\sum_{w \in V_H} \mu_H(w) = M_{\text{guard}}$ (a **conservative partition**), then every rewrite step $G \Rightarrow_p G'$ preserves the global multiset sum:
+$$\sum_{w \in V(G')} \mu'(w) = \sum_{v \in V(G)} \mu(v).$$
+
+*Proof sketch.* Replacing $v$ removes $\mu(v)$ and adds $(\mu(v) - M_{\text{guard}}) + \sum_{w \in V_H} \mu_H(w) = \mu(v)$. $\square$
+
+### Invariant 2 (Local Confluence Under Disjoint Guards)
+Suppose two productions $p_1 = (M_1, H_1, \beta_1)$ and $p_2 = (M_2, H_2, \beta_2)$ apply to distinct vertices $v_1 \neq v_2$, **or** apply to the same vertex $v$ with non-overlapping guards ($M_1 \uplus M_2 \subseteq \mu(v)$) whose tentacle maps commute on non-anchor ports. Then applying $p_1$ then $p_2$ yields a graph isomorphic to applying $p_2$ then $p_1$ when $p_1, p_2$ commute on the anchor.
+
+---
+
+## 4.4 Runnable Companion
+
+See [examples/hybrid_hrg_expansion.py](../examples/hybrid_hrg_expansion.py) and [tests/unit/test_hybrid_hrg_expansion.py](../tests/unit/test_hybrid_hrg_expansion.py) for the executable implementation of `HybridGraph`, `Production`, `expand_with_tentacles()`, and multiset conservation assertions.
+
+---
+
+## 4.5 Open Problems
+
+1. **Forbidden Induced Subgraph Characterization:** Given a finite set of conservative productions $\mathcal{P}$, when is the generated graph language $\mathcal{L}(G_0, \mathcal{P})$ characterizable by a finite list of minimal forbidden induced subgraphs?
+2. **Non-Conservative Growth:** When $\sum_{w \in V_H} \mu_H(w) \supsetneq M_{\text{guard}}$ (catalytic duplication), what algebraic condition on $(\mathcal{P}, \beta)$ prevents unbounded degree blow-up?
+3. **Rule Induction:** Given a corpus of workflow DAGs (Chapter 6), can minimal $(M_{\text{guard}}, H, \beta)$ productions be learned while preserving confluence?
