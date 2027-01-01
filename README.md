@@ -1,5 +1,7 @@
 # Multiset-Labelled Graph Expansion
 
+> **Work in Progress (Early Draft):** Chapters 3–4 and the Conservation Ledger widget are active drafts; Chapters 1, 2, 5, and 6 are currently outlines. Section-level verification status (`stub` / `draft` / `verified`) is tracked in [book/outline.yaml](book/outline.yaml).
+
 An open book exploring **multiset-valued, attributed node- and hyperedge-replacement graph grammars**—starting from a single node carrying a multiset, expanding via multiset-driven subgraph insertion rules, and studying the resulting graph languages, forbidden induced subgraph characterizations, and real-world applications.
 
 ## Structure

@@ -2,6 +2,8 @@
 
 *Mark Alexiuk (2027)*
 
+> **Work in Progress:** This manuscript is an active early draft. See [outline.yaml](outline.yaml) for which sections have verified Lean 4 proofs and Python companion tests.
+
 This book develops a **multiset-valued, attributed node- and hyperedge-replacement graph grammar**: starting from a single root node carrying a multiset $M$, rewriting rules consume sub-multisets of $M$ and insert structured subgraphs whose vertices inherit elements of $M$.
 
 ## Table of Contents
