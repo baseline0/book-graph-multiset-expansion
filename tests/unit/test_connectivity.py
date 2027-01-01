@@ -58,3 +58,15 @@ def test_disconnected_insertion_can_still_preserve_connectivity() -> None:
     assert connected(graph)
     expand_with_tentacles(graph, "v", rule, prefix="p")
     assert connected(graph)
+
+
+def test_connectivity_receipt_matches_lean_source() -> None:
+    import json
+    from pathlib import Path
+
+    from scripts.book_trace import validate_receipt
+
+    root = Path(__file__).resolve().parents[2]
+    receipt = json.loads((root / "trace/receipts/undirected-connectivity.json").read_text())
+    source = (root / "lean/BookProofs/Connectivity.lean").read_text()
+    validate_receipt(receipt, source, "BookProofs.Connectivity", "BookProofs.rewire_connected")

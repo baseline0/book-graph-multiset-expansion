@@ -1,0 +1,117 @@
+{
+  "content": {
+    "axioms": [
+      "propext"
+    ],
+    "declaration": "BookProofs.rewire_connected",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.Connectivity",
+    "origin_module": "BookProofs.Connectivity",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "236de9c0535955e7e5af281dd2fedac4e8da296c",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "616107b8978b6e1cebbb1921d77eeff9089e3b907628da6fa079713906df9c4d",
+    "statement": "@BookProofs.rewire_connected : \u2200 {V W E F P : Type} [inst : DecidableEq V] (v : V) (anchor : W) (attach : P \u2192 W)\n  (old : E \u2192 BookProofs.PortEdge V P) (inserted : F \u2192 BookProofs.PortEdge W P),\n  BookProofs.uConnected old \u2192\n    BookProofs.uConnected inserted \u2192 BookProofs.uConnected (BookProofs.rewire v attach old inserted)",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "888c880a2a5f21ab60665ffb26f794a0e8cad17ddb7ffcb3876ec43d6095df01",
+  "generated_at": "2027-01-01T20:09:16.979595+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "236de9c0535955e7e5af281dd2fedac4e8da296c\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (3 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.rewire_connected : \u2200 {V W E F P : Type} [inst : DecidableEq V] (v : V) (anchor : W) (attach : P \u2192 W)\n  (old : E \u2192 BookProofs.PortEdge V P) (inserted : F \u2192 BookProofs.PortEdge W P),\n  BookProofs.uConnected old \u2192\n    BookProofs.uConnected inserted \u2192 BookProofs.uConnected (BookProofs.rewire v attach old inserted)\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.rewire_connected' depends on axioms: [propext]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "236de9c0535955e7e5af281dd2fedac4e8da296c\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

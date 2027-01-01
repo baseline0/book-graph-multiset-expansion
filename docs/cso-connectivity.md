@@ -27,6 +27,6 @@ implementation equivalence follows from this theorem.
 ## Replay
 
 Run `just lean-check` and `uv run --frozen pytest tests/unit/test_connectivity.py
-tests/unit/test_tentacle_structure.py`. The separately recorded proof receipt
+tests/unit/test_tentacle_structure.py`. The [proof receipt](../trace/receipts/undirected-connectivity.json)
 pins the source revision and axiom inspection. After changing chapter or
 referenced source files, run `just trace-sync` and `just trace-check`.

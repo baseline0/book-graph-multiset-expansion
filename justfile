@@ -79,3 +79,6 @@ lean_probe_root := env_var_or_default("LEAN_PROBE_ROOT", "../lean-hardness-probe
 trace-lean-pilot:
     mkdir -p working
     uv run --project "{{lean_probe_root}}" --frozen lean-hardness-probe inspect-lean --project lean --module BookProofs.Conservation --declaration BookProofs.expansion_preserves_total_label > working/CH4-E02-inspection.json
+
+# Run the book gates and the sibling math-trace check used by CI.
+check-with-trace: check trace-check

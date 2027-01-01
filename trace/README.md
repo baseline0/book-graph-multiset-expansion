@@ -67,3 +67,10 @@ bounded logs under gitignored `working/`. Review a fresh receipt before
 replacing the tracked evidence. The stored content digest protects the
 recorded fields against accidental changes; it does not authenticate the
 producer or prove correspondence to prose.
+
+## Before committing chapter or source changes
+
+Run `just trace-sync` after changing a registered chapter or referenced
+source. Review the generated digest changes, then run `just check-with-trace`
+for the local book and trace checks. Set `MATH_TRACE_ROOT` if the sibling
+checkout is elsewhere.
