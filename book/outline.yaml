@@ -18,28 +18,47 @@ chapters:
     status: draft
     sections:
       - id: local-conservation
-        source: book/03-multisets-and-labels.md#32-local-multiset-conservation
+        title: "Local Multiset Conservation (Lemma 3.1)"
+        file: book/03-multisets-and-labels.md#32-local-multiset-conservation
+        chapter: 03-multisets-and-labels
         status: verified
-        lean: lean/BookProofs/Conservation.lean
-        tests: tests/unit/test_local_multiset_conservation.py
-      - id: taxonomy-multiset-axes
-        source: book/sections/expansion-taxonomy.md
+        depends_on: [ch02]
+        companions:
+          python: tests/unit/test_local_multiset_conservation.py
+          lean: lean/BookProofs/Conservation.lean
+      - id: expansion-taxonomy-multiset
+        title: "A faceted taxonomy of expansions (Axes 1-3, 6)"
+        file: book/sections/expansion-taxonomy.md
+        chapter: 03-multisets-and-labels
         axes: [1, 2, 3, 6]
         status: draft
+        depends_on: [local-conservation]
+        companions:
+          python: examples/operators.py
+          lean: lean/BookProofs/Conservation.lean
 
   - id: ch04
     file: book/04-graph-grammars.md
     title: "Hybrid Multiset-Guarded Graph Grammars"
     status: draft
     sections:
-      - id: taxonomy-graph-axes
-        source: book/sections/expansion-taxonomy.md
+      - id: expansion-taxonomy-graph
+        title: "A faceted taxonomy of expansions (Axes 4-5 & rule signature)"
+        file: book/sections/expansion-taxonomy.md
+        chapter: 04-graph-grammars
         axes: [4, 5]
         status: draft
+        depends_on: [expansion-taxonomy-multiset]
+        companions:
+          python: examples/hybrid_hrg_expansion.py
       - id: hybrid-hrg-companion
-        source: book/04-graph-grammars.md#44-runnable-companion
+        title: "Runnable Companion"
+        file: book/04-graph-grammars.md#44-runnable-companion
+        chapter: 04-graph-grammars
         status: verified
-        tests: tests/unit/test_hybrid_hrg_expansion.py
+        depends_on: [local-conservation]
+        companions:
+          python: tests/unit/test_hybrid_hrg_expansion.py
 
   - id: ch05
     file: book/05-forbidden-subgraphs.md

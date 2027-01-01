@@ -18,7 +18,7 @@ The most fundamental distinction compares the total multiset allocated across th
 | **Expansive** | $M \subsetneq \sum_{w \in V(H)} \ell(w)$ | $L(G) \le L(G')$ | New elements are created |
 | **Mixed** | Neither subset relation holds | Incomparable | Some elements are consumed while others are created |
 
-**Conservative** is the baseline (Lemma 3.1). **Contractive** and **expansive** are the two pure monotonic directions (proved in [lean/BookProofs/Conservation.lean](../../lean/BookProofs/Conservation.lean)). **Mixed** arises when both occur in one rule or across a staged sequence.
+**Conservative** is the baseline (Lemma 3.1). **Contractive** and **expansive** are the two pure monotonic directions (proved in [lean/BookProofs/Conservation.lean](../../lean/BookProofs/Conservation.lean)), where $\le$ denotes **pointwise multiset inclusion** ($\forall a \in \Sigma,\, L(G')(a) \le L(G)(a)$), not numeric cardinality $|L(G')| \le |L(G)|$. **Mixed** arises when both occur in one rule or across a staged sequence.
 
 ---
 
@@ -94,7 +94,7 @@ where $M$ is the required input multiset, $P$ is the selection predicate, $O$ is
 
 $$\sum_{w \in V(H)} \ell(w) = O_P(M)$$
 
-with **conservative expansion** (Lemma 3.1) as the special case $O_P = \mathrm{id}$.
+with **conservative expansion** (Lemma 3.1) as the case $O_P(M) = M$ (of which $O_P = \mathrm{id}$ is the simplest instance, allowing label permutations or multiplicity-preserving reassignments when $O_P \neq \mathrm{id}$).
 
 ---
 
