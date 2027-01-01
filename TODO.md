@@ -1,23 +1,41 @@
-# Handoff TODO (Next Agent)
+# Graph book handoff
 
-Prioritized tasks to continue **book-graph-multiset-expansion** cleanly. Each item includes its target files and verification oracle.
+## Next scientific question: distinct-vertex commutation
 
-## 1. Build Expansion Stepper Widget (Chapter 4 Flagship)
-- **Scope:** Create `widgets/expansion-stepper/` using pinned/vendored Cytoscape.js + pure `kernel.mjs` + `data.json` generated/validated from `examples/hybrid_hrg_expansion.py`, with `#example=<id>` URL hash state.
-- **Oracle:** `tests/unit/test_widget_expansion_stepper.py` validates `data.json` against `HybridGraph` / `expand_with_tentacles`; `just test-widgets` passes.
+Chapter 4 leaves local confluence open. Start with two rewrites at distinct
+host vertices. Require valid inputs, fresh and mutually disjoint insertion
+IDs, fixed rules and attachment maps, and successful guards at both targets.
+Compare results up to edge ordering and the agreed renaming of fresh IDs.
+Include adjacent targets, loops, parallel edges and shared port names.
 
-## 2. Wire `tool-publish` Typst Build into `just build-site` & `pages.yml`
-- **Scope:** Replace the static staging copy in `justfile` (`build-site`) and `.github/workflows/pages.yml` with `tool-publish` Typst HTML/PDF rendering of `book/`, keeping `widgets/` at relative paths so GitHub Pages project URLs work.
-- **Oracle:** `just build-site && just publish-preview` produces `site/index.html` and `site/widgets/conservation-ledger/index.html` with zero broken relative links.
+1. Specify the equality/isomorphism being checked and the scope of each
+   rewrite's effects. Compare edge multisets with ports, not just endpoints.
+2. Add deterministic Python witnesses in `tests/unit/` and search for
+   counterexamples. Keep same-vertex rewrites outside this claim.
+3. If the conditions suffice, consider a Lean statement over indexed edges
+   and disjoint vertex types. Check the statement against Python separately.
+4. Update the Chapter 4 claim and CSO packet with the result, limitations and
+   replay receipt. Run `just trace-sync` after changing registered sources
+   and `just check-with-trace` before the commit.
 
-## 3. Seed Literature Corpus (`tool-lit-review` + `tool-rag`)
-- **Scope:** Curate core HRG, NLC, reaction-system, and forbidden-induced-subgraph papers in `tool-lit-review`, index PDFs in `tool-rag`, and regenerate `book/references.bib` via `tool-lit-review export-bib`.
-- **Oracle:** `just check-bib` passes with 0 errors/warnings and `@key` citations resolve in Chapters 1–4.
+Estimated effort: ½–1 day for specification and finite tests; 1–2 days for
+a scoped Lean proof if the statement survives. Risk is moderate because
+identity, edge multiplicity and port behavior must agree across both orders.
 
-## 4. Equation-to-Code Traceability (`math-trace`)
-- **Scope:** Register Chapter 3–4 equations (Lemma 3.1, $O_P(M)$, conservative/contractive/expansive inequalities) in `math-trace` linking prose formulas to `examples/operators.py`, `examples/hybrid_hrg_expansion.py`, and `lean/BookProofs/Conservation.lean`.
-- **Oracle:** `math-trace` verification check passes against the book equations and Python/Lean symbols.
+## Completed foundations
 
-## 5. Expand Stub Chapters & Promote Lean Inclusion Lemma
-- **Scope:** Draft `book/01-introduction.md`, `book/02-contraction-and-expansion.md`, `book/05-forbidden-subgraphs.md`, and `book/06-applications.md`; once `examples/operators.py` stabilizes, promote the pointwise inclusion lemma for $O_P(M)$ into `lean/BookProofs/Conservation.lean`.
-- **Oracle:** `just check` passes (`lint`, `test`, `check-bib`, `test-widgets`, `lean-check`).
+- Guarded label accounting and directional bounds: `docs/guarded-expansion-verification.md`.
+- Port typing and endpoint routing: `docs/cso-tentacle-structure.md`.
+- Undirected connectivity under a connected insertion: `docs/cso-connectivity.md`.
+  Directed reachability and Python–Lean equivalence remain open.
+
+## Deferred work
+
+- Same-vertex confluence needs a separate rule for residual labels, anchors
+  and attachment-map composition. Disjoint guard counts alone do not specify it.
+- Expand the Chapter 4 stepper widget after the scientific statement settles.
+- Evaluate Typst publishing and Pages integration with relative-link tests.
+- Extend licensed literature coverage and regenerate the bibliography.
+- Formalize the Chapter 3 operator inclusion lemma when its precise
+  hypotheses and implementation correspondence are ready.
+- Expand the outline chapters and revisit forbidden-subgraph questions.
