@@ -71,8 +71,15 @@ $$\sum_{w \in V(G')} \mu'(w) = \sum_{v \in V(G)} \mu(v).$$
 
 *Proof sketch.* Replacing $v$ removes $\mu(v)$ and adds $(\mu(v) - M_{\text{guard}}) + \sum_{w \in V_H} \mu_H(w) = \mu(v)$. $\square$
 
-### Open question: local confluence under disjoint guards
-The following is a conjecture requiring precise composition and freshness conditions. Suppose two productions $p_1 = (M_1, H_1, \beta_1)$ and $p_2 = (M_2, H_2, \beta_2)$ apply to distinct vertices $v_1 \neq v_2$, **or** apply to the same vertex $v$ with non-overlapping guards ($M_1 \uplus M_2 \subseteq \mu(v)$) whose tentacle maps commute on non-anchor ports. Then applying $p_1$ then $p_2$ yields a graph isomorphic to applying $p_2$ then $p_1$ when $p_1, p_2$ commute on the anchor. The existing disjoint-vertex fixture supplies a finite example; same-vertex confluence remains unproved.
+### Same-vertex rewrites and residual anchors
+
+Disjoint guard multiplicities alone do not imply commutation. The rewrite
+removes its target, so a second same-vertex rewrite needs an explicit policy
+for following a residual anchor. Under the policy of following the first
+production's designated anchor, the [counterexample](../docs/cso-same-target.md)
+gives different outgoing degrees at the uniquely labelled vertex in the two
+orders. Both orders conserve labels. Stronger attachment-composition
+conditions remain an open question.
 
 ---
 
