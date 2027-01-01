@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you cite this book or its examples, please use these metadata."
+title: "Multiset-Labelled Graph Expansion"
+authors:
+  - family-names: Alexiuk
+    given-names: Mark
+date-released: 2027-01-01
+license: CC-BY-4.0
+repository-code: "https://github.com/baseline0/book-graph-multiset-expansion"
