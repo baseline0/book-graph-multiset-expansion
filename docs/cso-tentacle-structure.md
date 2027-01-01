@@ -35,10 +35,10 @@ type system.
   disconnected vertices, attaching the two boundary edges to different
   vertices. The labels can still be conserved. The test records this witness.
 - Limits: the Lean model does not prove correspondence with Python mutation,
-  general connectivity, confluence or directed reachability. The type
-  assumption is explicit. A connected nonempty insertion is a candidate
-  sufficient condition for undirected connectivity under the stated rewrite
-  and connected-host assumptions; no general Lean proof is claimed here.
+  Python equivalence, confluence or directed reachability. The separate
+  [connectivity theorem](cso-connectivity.md) proves a sufficient condition
+  for the indexed undirected model. The type
+  assumption is explicit. The connected-insertion theorem is reported separately.
 
 ## Loop gaps and decisions
 

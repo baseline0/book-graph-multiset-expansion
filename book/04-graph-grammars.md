@@ -111,3 +111,22 @@ specifies endpoint routing and port typing separately from the label
 accounting in CH4-E02. The Lean typing theorem assumes compatible attachment
 types. A conservative rewrite can disconnect a path when its inserted
 subgraph is disconnected. Connectivity requires a separate argument.
+
+#### Undirected connectivity under a connected insertion
+
+Suppose the host is connected in its undirected projection, the insertion is
+nonempty and connected, and every incident port has a valid attachment in the
+insertion. Keep all old edges, rerouting each target incidence to its attachment,
+and add the insertion's edges. Then the result is connected in its undirected
+projection. Parallel edges and loops are allowed.
+
+To see why, choose an inserted vertex as an anchor. Represent the removed host
+vertex by that anchor and each remaining vertex by itself. Every old edge lifts
+to a walk between its representatives: travel within the insertion to its
+attachment points as needed. A host walk therefore lifts to a result walk.
+All inserted vertices are reachable from the anchor. The Lean theorem
+`BookProofs.rewire_connected` formalizes this argument.
+
+The condition is sufficient, not necessary. An outside path can connect
+otherwise disconnected insertion components. Directed reachability and label
+conservation are separate properties.
