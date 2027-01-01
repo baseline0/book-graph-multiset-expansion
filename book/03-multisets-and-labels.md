@@ -40,5 +40,6 @@ $$L(G') = \sum_{u \in V(G) \setminus \{v\}} \mu(u) + \sum_{w \in V_H} \ell(w) = 
 
 ## 3.3 Formal and Executable Slice
 
-- **Lean 4 formalization:** [lean/BookProofs/Conservation.lean](../lean/BookProofs/Conservation.lean) defines `ExpansionRule` and proves `expansion_preserves_total_label`.
-- **Python verification:** [tests/unit/test_local_multiset_conservation.py](../tests/unit/test_local_multiset_conservation.py) constructs a small expansion and asserts both the local allocation sum and global label conservation.
+- **Lean 4 formalization:** [lean/BookProofs/Conservation.lean](../lean/BookProofs/Conservation.lean) defines `ExpansionRule` and proves `expansion_preserves_total_label` (plus contractive/expansive bounds).
+- **Python verification:** [tests/unit/test_local_multiset_conservation.py](../tests/unit/test_local_multiset_conservation.py) constructs small expansions and asserts local allocation and global label bounds.
+- **Taxonomy:** [book/sections/expansion-taxonomy.md](sections/expansion-taxonomy.md) classifies conservative, contractive, expansive, and mixed regimes alongside coverage, operator algebra, and element roles.

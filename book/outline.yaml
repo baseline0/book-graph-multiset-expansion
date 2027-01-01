@@ -1,0 +1,52 @@
+# Modular section-to-chapter assembly map for Multiset-Labelled Graph Expansion.
+# Sections live under book/sections/ while their chapter placement stabilizes.
+
+chapters:
+  - id: ch01
+    file: book/01-introduction.md
+    title: "Introduction: From Graph Collapse to Multiset Expansion"
+    status: stub
+
+  - id: ch02
+    file: book/02-contraction-and-expansion.md
+    title: "Contraction, Splitting, and Minors"
+    status: stub
+
+  - id: ch03
+    file: book/03-multisets-and-labels.md
+    title: "Multisets as Node State and Rewrite Triggers"
+    status: draft
+    sections:
+      - id: local-conservation
+        source: book/03-multisets-and-labels.md#32-local-multiset-conservation
+        status: verified
+        lean: lean/BookProofs/Conservation.lean
+        tests: tests/unit/test_local_multiset_conservation.py
+      - id: taxonomy-multiset-axes
+        source: book/sections/expansion-taxonomy.md
+        axes: [1, 2, 3, 6]
+        status: draft
+
+  - id: ch04
+    file: book/04-graph-grammars.md
+    title: "Hybrid Multiset-Guarded Graph Grammars"
+    status: draft
+    sections:
+      - id: taxonomy-graph-axes
+        source: book/sections/expansion-taxonomy.md
+        axes: [4, 5]
+        status: draft
+      - id: hybrid-hrg-companion
+        source: book/04-graph-grammars.md#44-runnable-companion
+        status: verified
+        tests: tests/unit/test_hybrid_hrg_expansion.py
+
+  - id: ch05
+    file: book/05-forbidden-subgraphs.md
+    title: "Forbidden Induced Subgraphs and Graph Languages"
+    status: stub
+
+  - id: ch06
+    file: book/06-applications.md
+    title: "Applications: Chemistry, Compilers, Robotics, Biology, and Supply Chains"
+    status: stub
