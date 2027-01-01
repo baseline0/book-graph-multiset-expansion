@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conservation Ledger — Lemma 3.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="ledger">
+    <header class="ledger-header">
+      <div>
+        <h1>Conservation Ledger</h1>
+        <p class="subtitle">Lemma 3.1: comparing M against sum of labels on H</p>
+      </div>
+      <label class="picker">
+        <span>Example</span>
+        <select id="example-select"></select>
+      </label>
+    </header>
+
+    <p id="example-desc" class="desc"></p>
+
+    <section class="bars">
+      <div class="bar-card">
+        <div class="bar-label">Before: M = mu(v)</div>
+        <div id="before-bar" class="chip-row"></div>
+      </div>
+      <div class="bar-card">
+        <div class="bar-label">After: sum l(w) over H</div>
+        <div id="after-bar" class="chip-row"></div>
+      </div>
+    </section>
+
+    <section class="alloc-card">
+      <div class="bar-label">Subgraph H vertex allocations</div>
+      <div id="alloc-list" class="alloc-list"></div>
+    </section>
+
+    <footer class="ledger-footer">
+      <span id="regime-badge" class="badge"></span>
+      <div id="diff-row" class="chip-row"></div>
+    </footer>
+  </main>
+  <script type="module" src="widget.js"></script>
+</body>
+</html>

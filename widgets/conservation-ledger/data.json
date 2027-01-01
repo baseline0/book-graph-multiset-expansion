@@ -1,0 +1,49 @@
+{
+  "examples": [
+    {
+      "id": "conservative-triad",
+      "title": "Conservative: 3-vertex partition",
+      "description": "Vertex v carries {a:2, b:1, c:1} and H partitions it with zero loss or duplication.",
+      "before": { "a": 2, "b": 1, "c": 1 },
+      "allocations": {
+        "h1": { "a": 1 },
+        "h2": { "a": 1, "b": 1 },
+        "h3": { "c": 1 }
+      },
+      "expected_regime": "conservative"
+    },
+    {
+      "id": "contractive-reduction",
+      "title": "Contractive: selective consumption",
+      "description": "One copy of 'a' is consumed during expansion, so sum l(w) <= M pointwise.",
+      "before": { "a": 2, "b": 1 },
+      "allocations": {
+        "h1": { "a": 1 },
+        "h2": { "b": 1 }
+      },
+      "expected_regime": "contractive"
+    },
+    {
+      "id": "expansive-amplification",
+      "title": "Expansive: amplification + new product",
+      "description": "Duplicates 'a' and produces 'c', so M <= sum l(w) pointwise.",
+      "before": { "a": 1, "b": 1 },
+      "allocations": {
+        "h1": { "a": 2 },
+        "h2": { "b": 1, "c": 1 }
+      },
+      "expected_regime": "expansive"
+    },
+    {
+      "id": "mixed-incomparable",
+      "title": "Mixed: equal cardinality, pointwise incomparable",
+      "description": "Total count stays 2 == 2, but 'a' drops (-1) while 'b' appears (+1): neither is a submultiset.",
+      "before": { "a": 2 },
+      "allocations": {
+        "h1": { "a": 1 },
+        "h2": { "b": 1 }
+      },
+      "expected_regime": "mixed"
+    }
+  ]
+}

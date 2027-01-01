@@ -24,11 +24,11 @@ The most fundamental distinction compares the total multiset allocated across th
 
 ## Axis 2: Coverage (Chapter 3)
 
-Coverage asks whether the operator touches every element of $M$ or only a selected subset:
+Coverage asks whether the operator touches every element of $M$ or only a selected subset, distinct from whether a rule-level precondition allows firing at all:
 
-- **Universal:** The operator applies to all of $M$.
-- **Selective:** The operator applies only to elements satisfying a predicate $P$.
-- **Conditional:** The rule fires only if $M$ contains a required submultiset, while the operator may still affect only part of $M$.
+- **Universal (element-level):** The operator applies to every element of $M$.
+- **Selective (element-level):** The operator applies only to elements satisfying a predicate $P$; untouched elements pass through unchanged.
+- **Conditional (rule-level precondition):** The rule fires only if $M$ contains a required submultiset $M_{\text{guard}} \le M$ (when it fires, the operator itself may still be universal or selective).
 
 Coverage is orthogonal to conservation: a selective rule can be conservative if untouched elements pass through unchanged, or contractive if they are dropped. Separating selection from action:
 
