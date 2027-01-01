@@ -6,10 +6,23 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
-# Run example verification tests
+# Run unit tests
 test:
-    uv run --with pytest pytest tests/unit -q
+    uv run pytest tests/unit -q
 
-# Run minimal expansion example
+# Lint Python examples and tests
+lint:
+    uv run ruff check examples tests
+    uv run ruff format --check examples tests
+
+# Typecheck and verify Lean 4 formalization
+lean-check:
+    cd lean && lake build
+
+# Run minimal and Chapter 4 companion examples
 example:
     uv run python examples/minimal_expansion.py
+    uv run python examples/hybrid_hrg_expansion.py
+
+# Run all local verification gates
+check: lint test lean-check

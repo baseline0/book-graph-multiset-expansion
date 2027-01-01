@@ -5,6 +5,8 @@ __pycache__/
 .ruff_cache/
 _build/
 dist/
+site/
+lean/.lake/
 *.pdf
 *.epub
 .DS_Store

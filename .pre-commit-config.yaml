@@ -1,0 +1,54 @@
+default_stages:
+  - pre-commit
+default_install_hook_types:
+  - pre-commit
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-case-conflict
+        name: "[P3] Check for case conflicts"
+      - id: check-merge-conflict
+        name: "[P3] Check for merge conflicts"
+      - id: mixed-line-ending
+        name: "[P3] Fix mixed line endings"
+        args: [--fix=no]
+      - id: check-toml
+        name: "[P2] Validate TOML"
+      - id: check-yaml
+        name: "[P2] Validate YAML"
+        args: [--unsafe]
+      - id: detect-private-key
+        name: "[P1] Detect private keys"
+      - id: check-added-large-files
+        name: "[P1] Check for large files"
+        args: ["--maxkb=1000"]
+      - id: check-ast
+        name: "[P1] Check Python syntax"
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.8
+    hooks:
+      - id: ruff
+        name: "[P2] Lint with ruff"
+        args: [--no-fix]
+      - id: ruff-format
+        name: "[P2] Format with ruff"
+        args: [--check]
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.6.26
+    hooks:
+      - id: actionlint
+        name: "[P1] Validate GitHub Actions workflows"
+        files: ^\.github/workflows/.*\.ya?ml$
+
+  - repo: local
+    hooks:
+      - id: whitespace-check
+        name: "[P1] Whitespace in the staged diff (check only)"
+        entry: git diff --cached --check
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

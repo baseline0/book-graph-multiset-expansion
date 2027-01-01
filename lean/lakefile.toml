@@ -1,0 +1,6 @@
+name = "book-proofs"
+version = "0.1.0"
+defaultTargets = ["BookProofs"]
+
+[[lean_lib]]
+name = "BookProofs"
