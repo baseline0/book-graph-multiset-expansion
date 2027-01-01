@@ -1,0 +1,117 @@
+{
+  "content": {
+    "axioms": [
+      "propext"
+    ],
+    "declaration": "BookProofs.rewire_wellTyped",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.TentacleRewiring",
+    "origin_module": "BookProofs.TentacleRewiring",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "39b58acc260a8bdc59186db7d9b3458bcf19e0a5",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "7a938c20a4bc97d04c9600836d3978364539c0bd11330a5fb5dc2d98afb8f9ec",
+    "statement": "@BookProofs.rewire_wellTyped : \u2200 {V W E F P T : Type} [inst : DecidableEq V] (v : V) (attach : P \u2192 W)\n  (old : E \u2192 BookProofs.PortEdge V P) (inserted : F \u2192 BookProofs.PortEdge W P) (oldType : V \u2192 T) (newType : W \u2192 T)\n  (allows : P \u2192 T \u2192 Prop),\n  (\u2200 (p : P), newType (attach p) = oldType v) \u2192\n    BookProofs.portWellTyped old oldType allows \u2192\n      BookProofs.portWellTyped inserted newType allows \u2192\n        BookProofs.portWellTyped (BookProofs.rewire v attach old inserted) (BookProofs.vertexType oldType newType)\n          allows",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "9a5b4f99986f495c4619972e25198a24ae2d83386b26b3ace29ca6583772fbb7",
+  "generated_at": "2027-01-01T18:42:36.490270+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "39b58acc260a8bdc59186db7d9b3458bcf19e0a5\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (2 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.rewire_wellTyped : \u2200 {V W E F P T : Type} [inst : DecidableEq V] (v : V) (attach : P \u2192 W)\n  (old : E \u2192 BookProofs.PortEdge V P) (inserted : F \u2192 BookProofs.PortEdge W P) (oldType : V \u2192 T) (newType : W \u2192 T)\n  (allows : P \u2192 T \u2192 Prop),\n  (\u2200 (p : P), newType (attach p) = oldType v) \u2192\n    BookProofs.portWellTyped old oldType allows \u2192\n      BookProofs.portWellTyped inserted newType allows \u2192\n        BookProofs.portWellTyped (BookProofs.rewire v attach old inserted) (BookProofs.vertexType oldType newType)\n          allows\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.rewire_wellTyped' depends on axioms: [propext]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "39b58acc260a8bdc59186db7d9b3458bcf19e0a5\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

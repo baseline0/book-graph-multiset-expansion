@@ -53,7 +53,7 @@ type system.
 
 From the book root run `just lean-check` and
 `python -m pytest tests/unit/test_tentacle_structure.py -q` in the pinned
-Python environment. The proof receipt records the source revision, source
+Python environment. The [proof receipt](../trace/receipts/tentacle-typing.json) records the source revision, source
 digest, declaration and axioms. Use the current sibling
 `lean-hardness-probe` to replay `BookProofs.rewire_wellTyped` in
 `BookProofs.TentacleRewiring`. Keep generated logs under ignored `working/`.

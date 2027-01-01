@@ -1,7 +1,9 @@
 """Finite structural witnesses for the port-rewiring specification."""
 
+import json
 from collections import Counter
 from itertools import combinations_with_replacement, product
+from pathlib import Path
 
 from examples.hybrid_hrg_expansion import Edge, HybridGraph, Production, expand_with_tentacles
 
@@ -70,3 +72,12 @@ def test_conservation_does_not_imply_connectivity() -> None:
     expand_with_tentacles(graph, "v", rule, prefix="p")
     assert graph.total_multiset() == before
     assert not connected(graph)
+
+
+def test_structural_receipt_matches_source() -> None:
+    from scripts.book_trace import validate_receipt
+
+    root = Path(__file__).resolve().parents[2]
+    receipt = json.loads((root / "trace/receipts/tentacle-typing.json").read_text())
+    source = (root / "lean/BookProofs/TentacleRewiring.lean").read_text()
+    validate_receipt(receipt, source, "BookProofs.TentacleRewiring", "BookProofs.rewire_wellTyped")
