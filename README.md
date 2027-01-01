@@ -26,9 +26,14 @@ book-graph-multiset-expansion/
 
 ## Supporting Tooling
 
-- **`math-trace`**: Formal definitions, SymPy/Lean verification of rewrite invariants.
+- **`tool-lit-review` + `tool-rag`**: Literature acquisition, `export-bib` generation of `book/references.bib`, and local PDF RAG indexing.
+- **`math-trace`**: Formal definitions, equation-to-code traceability, and verification of rewrite invariants.
 - **`equations-history`**: Historical formula provenance and citation cross-checks.
 - **`tool-publish`**: Static HTML / PDF rendering (keeps generated build artifacts out of git).
+
+## References
+
+`book/references.bib` is generated from `tool-lit-review` (`export-bib`) and validated offline by `just check-bib`. Please open an issue for reference corrections rather than hand-editing generated entries.
 
 ## License
 

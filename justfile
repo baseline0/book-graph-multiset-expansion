@@ -24,5 +24,9 @@ example:
     uv run python examples/minimal_expansion.py
     uv run python examples/hybrid_hrg_expansion.py
 
+# Validate book/references.bib and cited keys
+check-bib:
+    uv run python scripts/check_bib.py
+
 # Run all local verification gates
-check: lint test lean-check
+check: lint test check-bib lean-check

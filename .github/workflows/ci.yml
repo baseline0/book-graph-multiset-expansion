@@ -25,3 +25,5 @@ jobs:
         run: PYTHONPATH=. uv run python examples/hybrid_hrg_expansion.py
       - name: Validate CITATION.cff YAML
         run: uv run --with pyyaml python -c "import yaml; from pathlib import Path; d = yaml.safe_load(Path('CITATION.cff').read_text()); assert d['title'] and d['license'] == 'CC-BY-4.0'"
+      - name: Validate bibliography and citations
+        run: PYTHONPATH=. uv run python scripts/check_bib.py
