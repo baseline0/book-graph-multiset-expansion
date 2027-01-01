@@ -65,6 +65,23 @@ def expand_with_tentacles(
     if not all(current[sym] >= cnt for sym, cnt in prod.guard.items()):
         return {}
 
+    # Validate the complete rewrite before mutating the host. Counter subtraction
+    # silently drops nonpositive entries, so labels must be genuine multisets.
+    labels = [current, prod.guard, *prod.inserted_nodes.values()]
+    if any(not isinstance(n, int) or n < 0 for label in labels for n in label.values()):
+        raise ValueError("multiset counts must be nonnegative integers")
+    if prod.anchor_local_id not in prod.inserted_nodes:
+        raise ValueError("anchor must name an inserted vertex")
+    new_ids = {local_id: f"{prefix}_{local_id}" for local_id in prod.inserted_nodes}
+    if len(set(new_ids.values())) != len(new_ids) or set(new_ids.values()) & graph.nodes.keys():
+        raise ValueError("inserted vertex IDs must be fresh")
+    if any(u not in new_ids or v not in new_ids for u, _, v, _ in prod.inserted_edges):
+        raise ValueError("inserted edge must reference inserted vertices")
+    for edge in graph.edges:
+        for vertex, port in ((edge.u, edge.u_port), (edge.v, edge.v_port)):
+            if vertex == node_id and prod.tentacles.get(port) not in new_ids:
+                raise ValueError(f"missing or invalid tentacle for port {port!r}")
+
     remainder = current - prod.guard
     del graph.nodes[node_id]
 

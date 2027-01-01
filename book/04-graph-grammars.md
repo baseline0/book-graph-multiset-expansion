@@ -87,3 +87,19 @@ See [examples/hybrid_hrg_expansion.py](../examples/hybrid_hrg_expansion.py) and 
 1. **Forbidden Induced Subgraph Characterization:** Given a finite set of conservative productions $\mathcal{P}$, when is the generated graph language $\mathcal{L}(G_0, \mathcal{P})$ characterizable by a finite list of minimal forbidden induced subgraphs?
 2. **Non-Conservative Growth:** When $\sum_{w \in V_H} \mu_H(w) \supsetneq M_{\text{guard}}$ (catalytic duplication), what algebraic condition on $(\mathcal{P}, \beta)$ prevents unbounded degree blow-up?
 3. **Rule Induction:** Given a corpus of workflow DAGs (Chapter 6), can minimal $(M_{\text{guard}}, H, \beta)$ productions be learned while preserving confluence?
+
+
+### Guarded conservation and its boundary
+
+For a valid rewrite, let \(O\) be the total outside the target,
+\(M\) its label, \(G\) the guard and \(A\) the sum of inserted
+labels. When \(G \subseteq M\), the new total is
+\(O + (M-G) + A\). Thus \(A=G\) gives conservation, \(A \subseteq G\)
+gives a contractive bound, and \(G \subseteq A\) gives an expansive
+bound. Inclusion is pointwise. Fresh vertex IDs and a valid residual
+anchor are required by the Python implementation. Port reconnection is
+checked separately in finite examples.
+
+The [verification note](../docs/guarded-expansion-verification.md) links the
+Lean statements and Python tests and records their limits. The arithmetic
+proofs do not establish connectivity or correctness of Python graph mutation.
