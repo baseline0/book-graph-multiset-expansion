@@ -71,8 +71,8 @@ $$\sum_{w \in V(G')} \mu'(w) = \sum_{v \in V(G)} \mu(v).$$
 
 *Proof sketch.* Replacing $v$ removes $\mu(v)$ and adds $(\mu(v) - M_{\text{guard}}) + \sum_{w \in V_H} \mu_H(w) = \mu(v)$. $\square$
 
-### Invariant 2 (Local Confluence Under Disjoint Guards)
-Suppose two productions $p_1 = (M_1, H_1, \beta_1)$ and $p_2 = (M_2, H_2, \beta_2)$ apply to distinct vertices $v_1 \neq v_2$, **or** apply to the same vertex $v$ with non-overlapping guards ($M_1 \uplus M_2 \subseteq \mu(v)$) whose tentacle maps commute on non-anchor ports. Then applying $p_1$ then $p_2$ yields a graph isomorphic to applying $p_2$ then $p_1$ when $p_1, p_2$ commute on the anchor.
+### Open question: local confluence under disjoint guards
+The following is a conjecture requiring precise composition and freshness conditions. Suppose two productions $p_1 = (M_1, H_1, \beta_1)$ and $p_2 = (M_2, H_2, \beta_2)$ apply to distinct vertices $v_1 \neq v_2$, **or** apply to the same vertex $v$ with non-overlapping guards ($M_1 \uplus M_2 \subseteq \mu(v)$) whose tentacle maps commute on non-anchor ports. Then applying $p_1$ then $p_2$ yields a graph isomorphic to applying $p_2$ then $p_1$ when $p_1, p_2$ commute on the anchor. The existing disjoint-vertex fixture supplies a finite example; same-vertex confluence remains unproved.
 
 ---
 
@@ -103,3 +103,11 @@ checked separately in finite examples.
 The [verification note](../docs/guarded-expansion-verification.md) links the
 Lean statements and Python tests and records their limits. The arithmetic
 proofs do not establish connectivity or correctness of Python graph mutation.
+
+### Tentacle rewiring and topology
+
+The [structural verification packet](../docs/cso-tentacle-structure.md)
+specifies endpoint routing and port typing separately from the label
+accounting in CH4-E02. The Lean typing theorem assumes compatible attachment
+types. A conservative rewrite can disconnect a path when its inserted
+subgraph is disconnected. Connectivity requires a separate argument.

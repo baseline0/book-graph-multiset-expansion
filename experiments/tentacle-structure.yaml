@@ -1,0 +1,17 @@
+schema_version: 1
+paper_id: tentacle-structure
+title: Finite port-rewiring witnesses
+root: ..
+stages:
+  - name: structural-witnesses
+    cmd: python -m pytest tests/unit/test_tentacle_structure.py -q --junitxml=working/tentacle-structure/junit.xml
+    deps:
+      - tests/unit/test_tentacle_structure.py
+      - examples/hybrid_hrg_expansion.py
+    outs:
+      - working/tentacle-structure/junit.xml
+claims:
+  - claim_id: disconnected-conservative-witness
+    description: A conservative rewrite can disconnect a connected host.
+    supported_by:
+      - working/tentacle-structure/junit.xml
