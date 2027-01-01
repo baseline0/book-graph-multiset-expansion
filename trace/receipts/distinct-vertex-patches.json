@@ -1,0 +1,118 @@
+{
+  "content": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration": "BookProofs.vertex_patches_commute",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.DistinctCommutation",
+    "origin_module": "BookProofs.DistinctCommutation",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "d53d264dcf09c7d6e9c40f4f3c6e2275142d1ecdfb7f11a5cd5f3ee83ed01393",
+    "statement": "@BookProofs.vertex_patches_commute : \u2200 {V L : Type} [inst : DecidableEq V] (a b : V) (addA addB labels : V \u2192 Option L),\n  a \u2260 b \u2192\n    addA b = none \u2192\n      addB a = none \u2192\n        (\u2200 (v : V), addA v = none \u2228 addB v = none) \u2192\n          BookProofs.writeVertices b addB (BookProofs.writeVertices a addA labels) =\n            BookProofs.writeVertices a addA (BookProofs.writeVertices b addB labels)",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "846a1851d4b73d281f6ebf3208a72619bde62bf9eab78aab588e28d17637caa4",
+  "generated_at": "2027-01-01T20:20:14.018921+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (3 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.vertex_patches_commute : \u2200 {V L : Type} [inst : DecidableEq V] (a b : V) (addA addB labels : V \u2192 Option L),\n  a \u2260 b \u2192\n    addA b = none \u2192\n      addB a = none \u2192\n        (\u2200 (v : V), addA v = none \u2228 addB v = none) \u2192\n          BookProofs.writeVertices b addB (BookProofs.writeVertices a addA labels) =\n            BookProofs.writeVertices a addA (BookProofs.writeVertices b addB labels)\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.vertex_patches_commute' depends on axioms: [propext, Quot.sound]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

@@ -59,3 +59,19 @@ def test_colliding_allocations_make_second_rewrite_fail() -> None:
     with pytest.raises(ValueError, match="fresh"):
         expand_with_tentacles(right, "a", p, prefix="same")
     assert left.nodes != right.nodes
+
+
+def test_commutation_receipts_match_lean_source() -> None:
+    import json
+    from pathlib import Path
+
+    from scripts.book_trace import validate_receipt
+
+    root = Path(__file__).resolve().parents[2]
+    source = (root / "lean/BookProofs/DistinctCommutation.lean").read_text()
+    for filename, declaration in (
+        ("distinct-edge-commutation.json", "BookProofs.distinct_expansion_edges_commute"),
+        ("distinct-vertex-patches.json", "BookProofs.vertex_patches_commute"),
+    ):
+        receipt = json.loads((root / "trace/receipts" / filename).read_text())
+        validate_receipt(receipt, source, "BookProofs.DistinctCommutation", declaration)

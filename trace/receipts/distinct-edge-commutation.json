@@ -1,0 +1,117 @@
+{
+  "content": {
+    "axioms": [
+      "propext"
+    ],
+    "declaration": "BookProofs.distinct_expansion_edges_commute",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.DistinctCommutation",
+    "origin_module": "BookProofs.DistinctCommutation",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "d53d264dcf09c7d6e9c40f4f3c6e2275142d1ecdfb7f11a5cd5f3ee83ed01393",
+    "statement": "@BookProofs.distinct_expansion_edges_commute : \u2200 {V E F G P : Type} [inst : DecidableEq V] (a b : V) (fa fb : P \u2192 V)\n  (old : E \u2192 BookProofs.PortEdge V P) (insA : F \u2192 BookProofs.PortEdge V P) (insB : G \u2192 BookProofs.PortEdge V P),\n  a \u2260 b \u2192\n    (\u2200 (p : P), fa p \u2260 b) \u2192\n      (\u2200 (p : P), fb p \u2260 a) \u2192\n        (\u2200 (f : F), (insA f).source \u2260 b \u2227 (insA f).target \u2260 b) \u2192\n          (\u2200 (g : G), (insB g).source \u2260 a \u2227 (insB g).target \u2260 a) \u2192\n            \u2200 (i : (E \u2295 F) \u2295 G),\n              BookProofs.expandEdges b fb (BookProofs.expandEdges a fa old insA) insB i =\n                BookProofs.expandEdges a fa (BookProofs.expandEdges b fb old insB) insA (BookProofs.swapOrigins i)",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "8debc33897700a574a019ac70b71210ae2a0c3728517e5488892794c9a941fc1",
+  "generated_at": "2027-01-01T20:19:44.383987+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (3 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.distinct_expansion_edges_commute : \u2200 {V E F G P : Type} [inst : DecidableEq V] (a b : V) (fa fb : P \u2192 V)\n  (old : E \u2192 BookProofs.PortEdge V P) (insA : F \u2192 BookProofs.PortEdge V P) (insB : G \u2192 BookProofs.PortEdge V P),\n  a \u2260 b \u2192\n    (\u2200 (p : P), fa p \u2260 b) \u2192\n      (\u2200 (p : P), fb p \u2260 a) \u2192\n        (\u2200 (f : F), (insA f).source \u2260 b \u2227 (insA f).target \u2260 b) \u2192\n          (\u2200 (g : G), (insB g).source \u2260 a \u2227 (insB g).target \u2260 a) \u2192\n            \u2200 (i : (E \u2295 F) \u2295 G),\n              BookProofs.expandEdges b fb (BookProofs.expandEdges a fa old insA) insB i =\n                BookProofs.expandEdges a fa (BookProofs.expandEdges b fb old insB) insA (BookProofs.swapOrigins i)\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.distinct_expansion_edges_commute' depends on axioms: [propext]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "2775f13b6522c5a4a874035ab4dcfcab7aed9d37\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

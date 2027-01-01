@@ -44,5 +44,6 @@ combinations, including adjacent targets, loops and parallel edges. It
 compares full node labels and port-labelled edge multisets, and includes
 the allocation-collision counterexample. These tests are bounded.
 
-Run `just check-with-trace` and inspect the separately recorded Lean
-replay receipt. After changing registered sources, run `just trace-sync`.
+Run `just check-with-trace` and inspect the independently replayed
+[edge](../trace/receipts/distinct-edge-commutation.json) and
+[vertex-patch](../trace/receipts/distinct-vertex-patches.json) receipts. After changing registered sources, run `just trace-sync`.
