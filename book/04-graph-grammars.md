@@ -130,3 +130,16 @@ All inserted vertices are reachable from the anchor. The Lean theorem
 The condition is sufficient, not necessary. An outside path can connect
 otherwise disconnected insertion components. Directed reachability and label
 conservation are separate properties.
+
+#### Distinct-vertex commutation
+
+For two successful rewrites at distinct vertices, fixed attachments and
+disjoint fresh allocations make the rewrites independent when neither
+rewrite changes the other's target. Compare labels by vertex ID and edges
+as port-labelled multisets. Each old incidence is redirected at most once;
+inserted incidences remain untouched by the other rewrite. The order of the
+edge lists can differ.
+
+The [CSO packet](../docs/cso-distinct-commutation.md) records the indexed-edge
+and fixed-vertex-patch Lean results, the finite Python witnesses and the
+collision counterexample. Same-vertex confluence remains open.
