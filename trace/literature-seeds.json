@@ -2,20 +2,22 @@
   {
     "citation_key": "courcelle1990graph",
     "doi": "10.1016/0890-5401(90)90043-H",
-    "status": "needs_licensed_source"
+    "license_status": "attribution_only"
   },
   {
     "citation_key": "ehrig2006fundamentals",
     "doi": "10.1007/3-540-31188-2",
-    "status": "needs_licensed_source"
+    "license_status": "attribution_only"
   },
   {
     "citation_key": "pshenitsyn2025hypergraph",
     "doi": "10.4230/LIPIcs.ICALP.2025.170",
-    "status": "imported_candidates",
     "author": "Tikhon Pshenitsyn",
     "title": "First-Order Intuitionistic Linear Logic and Hypergraph Languages",
-    "licence": "CC-BY-4.0",
-    "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.170/LIPIcs.ICALP.2025.170.html"
+    "source_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.170/LIPIcs.ICALP.2025.170.html",
+    "license_status": "extractable_licensed",
+    "license_id": "CC-BY-4.0",
+    "source_format": "html",
+    "sha256": "520bcbf1fdaf7164672c0cdc174ba1a01bb7f1bdda144fc640aa2934dd0641b7"
   }
 ]

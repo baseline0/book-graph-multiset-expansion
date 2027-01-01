@@ -14,3 +14,8 @@ This book develops a **multiset-valued, attributed node- and hyperedge-replaceme
 4. [Node- and Hyperedge-Replacement Graph Grammars](04-graph-grammars.md)
 5. [Forbidden Induced Subgraphs and Graph Languages](05-forbidden-subgraphs.md)
 6. [Applications: Chemistry, Compilers, Robotics, Biology, and Supply Chains](06-applications.md)
+
+## Appendices
+
+- [Reading and checking this book](appendix-a-reading-and-verification.md)
+- [A small structural core](appendix-b-structural-core.md)

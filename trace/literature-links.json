@@ -1,0 +1,18 @@
+[
+  {
+    "equation_id": "CH4-E03",
+    "source_record_id": "pshenitsyn2025hypergraph:replacement",
+    "relation_kind": "contextual_connection",
+    "delta": "The source replaces a hyperedge by a compatible hypergraph; the book's attachment map describes a boundary mapping for its own vertex expansion.",
+    "review_status": "candidate",
+    "lean_status": "pending_lean"
+  },
+  {
+    "equation_id": "CH4-E01",
+    "source_record_id": "pshenitsyn2025hypergraph:ht-rule",
+    "relation_kind": "contextual_connection",
+    "delta": "The source specifies a transformation span; the book separately imposes a multiset eligibility guard.",
+    "review_status": "candidate",
+    "lean_status": "pending_lean"
+  }
+]

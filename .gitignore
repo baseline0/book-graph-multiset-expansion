@@ -10,3 +10,5 @@ lean/.lake/
 *.pdf
 *.epub
 .DS_Store
+
+working/

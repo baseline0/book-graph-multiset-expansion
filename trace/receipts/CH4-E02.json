@@ -1,0 +1,66 @@
+{
+  "content": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration": "BookProofs.expansion_preserves_total_label",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.Conservation",
+    "origin_module": "BookProofs.Conservation",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "2092b2ca65a16659c37f4b5c365865062d7b7720",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "2f42ac8210931096dfff51eefa6be26e597ebd4ee623b7bef26c62167511dcc9",
+    "statement": "@BookProofs.expansion_preserves_total_label : ∀ {α V W : Type} (F : BookProofs.FocusedVertex α V)\n  (r : BookProofs.ExpansionRule α W),\n  F.label F.target = r.lhs → BookProofs.totalLabel (BookProofs.applyRule F r) = BookProofs.totalLabel F.toGraph",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "b53d9657f26a32fed983664963ccf9b54c52c42584789a9cd2d6e5ee94a7e30e",
+  "generated_at": "2027-01-01T17:48:10.935788+00:00"
+}

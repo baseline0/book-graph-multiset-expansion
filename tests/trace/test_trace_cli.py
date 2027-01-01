@@ -33,9 +33,31 @@ class TraceCliTests(unittest.TestCase):
             source.write_text(r"\[x=y\]", encoding="utf-8")
             target = root / "literature.jsonl"
             target.write_text("", encoding="utf-8")
-            seeds = [{"citation_key": "fixture", "doi": "10.example/fixture"}]
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
-            args = ["import-tex", "--source", str(source), "--citation-key", "fixture", "--licence", "OWN"]
+            seeds = [
+                {
+                    "citation_key": "fixture",
+                    "doi": "10.example/fixture",
+                    "license_status": "extractable_licensed",
+                    "license_id": "OWN",
+                    "source_format": "tex",
+                    "sha256": digest,
+                    "source_url": "https://example.org/fixture",
+                }
+            ]
+            locators = root / "locators.json"
+            locators.write_text(json.dumps({"1": {"section": "1", "definition_or_theorem_no": "Definition 1"}}))
+            args = [
+                "import-tex",
+                "--source",
+                str(source),
+                "--locators",
+                str(locators),
+                "--citation-key",
+                "fixture",
+                "--licence",
+                "OWN",
+            ]
             with (
                 patch.object(trace_cli, "TRACE", root),
                 patch.object(trace_cli, "load_json", return_value=seeds),

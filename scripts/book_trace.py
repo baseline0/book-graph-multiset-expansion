@@ -124,7 +124,20 @@ def render_report(data: dict) -> str:
 
 
 def validate_literature(rows: list[dict], seeds: list[dict]) -> None:
-    keys = {seed["citation_key"] for seed in seeds}
+    by_key = {seed["citation_key"]: seed for seed in seeds}
+    if len(by_key) != len(seeds):
+        raise ValueError("duplicate source key")
+    for seed in seeds:
+        status = seed.get("license_status")
+        if status not in {"attribution_only", "extractable_licensed"}:
+            raise ValueError("invalid license status")
+        if status == "extractable_licensed" and (
+            seed.get("license_id") not in {"CC-BY-4.0", "CC0-1.0", "OWN"}
+            or not re.fullmatch(r"[0-9a-f]{64}", seed.get("sha256") or "")
+            or not seed.get("source_url")
+            or not seed.get("doi")
+        ):
+            raise ValueError("licensed source requires license, URL, DOI and digest")
     seen = set()
     for row in rows:
         source = row.get("source") or {}
@@ -132,7 +145,54 @@ def validate_literature(rows: list[dict], seeds: list[dict]) -> None:
         if not rid or rid in seen or not row.get("latex"):
             raise ValueError("missing or duplicate literature record")
         seen.add(rid)
-        if source.get("paper_id") not in keys or not re.fullmatch(r"[0-9a-f]{64}", source.get("source_sha256") or ""):
-            raise ValueError(f"missing citation or source digest: {rid}")
-        if source.get("licence") not in {"CC-BY-4.0", "CC0-1.0", "OWN"}:
-            raise ValueError(f"unsupported licence: {rid}")
+        seed = by_key.get(source.get("paper_id"))
+        if not seed or seed["license_status"] != "extractable_licensed":
+            raise ValueError(f"source not extractable: {rid}")
+        if source.get("source_sha256") != seed["sha256"]:
+            raise ValueError(f"source digest mismatch: {rid}")
+        if source.get("licence") != seed["license_id"] or source.get("url") != seed["source_url"]:
+            raise ValueError(f"source license or URL mismatch: {rid}")
+        locator = row.get("locator") or {}
+        if not locator.get("section") or not locator.get("definition_or_theorem_no"):
+            raise ValueError(f"missing locator: {rid}")
+
+
+def validate_links(links: list[dict], rows: list[dict], entries: list[dict]) -> None:
+    records = {row["record_id"] for row in rows}
+    equations = {entry["id"]: entry for entry in entries}
+    seen = set()
+    for link in links:
+        pair = (link["equation_id"], link["source_record_id"])
+        if pair in seen or pair[0] not in equations or pair[1] not in records:
+            raise ValueError(f"invalid literature link: {pair}")
+        seen.add(pair)
+        if link.get("relation_kind") not in {"equivalent_definition", "adaptation", "contextual_connection"}:
+            raise ValueError(f"invalid relation kind: {pair}")
+        if not link.get("delta") or link.get("review_status") not in {"candidate", "reviewed"}:
+            raise ValueError(f"missing relationship scope or review status: {pair}")
+        if not equations[pair[0]].get("python") or not equations[pair[0]].get("tests"):
+            raise ValueError(f"missing Python or test binding: {pair}")
+        expected = "bound" if equations[pair[0]].get("lean") else "pending_lean"
+        if link.get("lean_status") != expected:
+            raise ValueError(f"incorrect Lean status: {pair}")
+
+
+def validate_receipt(receipt: dict, source: str, module: str, declaration: str) -> None:
+    content = receipt["content"]
+    encoded = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    if hashlib.sha256(encoded).hexdigest() != receipt["content_digest"]:
+        raise ValueError("receipt digest mismatch")
+    if (
+        content["status"] != "verified"
+        or content["module"] != module
+        or content["declaration"] != declaration
+        or content["source_sha256"] != sha256(source)
+    ):
+        raise ValueError("receipt does not match current Lean source or declaration")
+    if content.get("declaration_kind") != "theorem" or content.get("origin_module") != module:
+        raise ValueError("receipt does not identify a theorem in the requested module")
+    steps = {step["step"]: step["exit_code"] for step in content["steps"]}
+    if any(steps.get(step) != 0 for step in ("build", "replay", "kind", "statement", "axioms")):
+        raise ValueError("receipt lacks successful verification steps")
+    if set(content["axioms"]) - {"propext", "Classical.choice", "Quot.sound"}:
+        raise ValueError("receipt contains unexpected axioms")

@@ -72,3 +72,10 @@ trace-check:
 
 trace-report:
     uv run --project "{{math_trace_root}}" --frozen python -m scripts.trace_cli report
+
+# Run the trusted local Lean project through the external probe.
+lean_probe_root := env_var_or_default("LEAN_PROBE_ROOT", "../lean-hardness-probe")
+
+trace-lean-pilot:
+    mkdir -p working
+    uv run --project "{{lean_probe_root}}" --frozen lean-hardness-probe inspect-lean --project lean --module BookProofs.Conservation --declaration BookProofs.expansion_preserves_total_label > working/CH4-E02-inspection.json

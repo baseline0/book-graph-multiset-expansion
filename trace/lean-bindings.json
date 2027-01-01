@@ -1,0 +1,9 @@
+[
+  {
+    "equation_id": "CH4-E02",
+    "receipt": "trace/receipts/CH4-E02.json",
+    "module": "BookProofs.Conservation",
+    "declaration": "BookProofs.expansion_preserves_total_label",
+    "scope": "Exact replacement with target label equal to rule lhs. The formal model does not prove tentacle rewiring or residual-label handling."
+  }
+]

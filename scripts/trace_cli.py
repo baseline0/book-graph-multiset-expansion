@@ -6,7 +6,6 @@ from pathlib import Path
 
 import typer
 from math_trace.formula_records.builder import build_records_from_tex
-from math_trace.formula_records.io import records_to_jsonl
 from math_trace.formula_records.models import FormulaRecord, FormulaSource
 
 from scripts.book_trace import (
@@ -14,8 +13,10 @@ from scripts.book_trace import (
     render_json,
     render_report,
     safe_path,
+    validate_links,
     validate_literature,
     validate_markers,
+    validate_receipt,
 )
 
 app = typer.Typer(no_args_is_help=True)
@@ -63,7 +64,20 @@ def outputs() -> dict[str, str]:
     )
     sources = {path: read_source(path) for path in sorted(paths)}
     data = build_registry(entries, sources, make_record)
-    validate_literature(literature_rows(), load_json("literature-seeds.json"))
+    rows = literature_rows()
+    validate_literature(rows, load_json("literature-seeds.json"))
+    validate_links(load_json("literature-links.json"), rows, entries)
+    by_id = {entry["id"]: entry for entry in entries}
+    for binding in load_json("lean-bindings.json"):
+        module = binding["module"]
+        declaration = binding["declaration"]
+        equation = by_id[binding["equation_id"]]
+        module_path = "lean/" + module.replace(".", "/") + ".lean"
+        symbol = declaration.removeprefix("BookProofs.")
+        if f"{module_path}:{symbol}" not in equation.get("lean", []):
+            raise ValueError("receipt has no matching equation binding")
+        receipt = json.loads(read_source(binding["receipt"]))
+        validate_receipt(receipt, read_source(module_path), module, declaration)
     return {"generated.json": render_json(data), "REPORT.md": render_report(data)}
 
 
@@ -106,6 +120,7 @@ def report() -> None:
 @app.command("import-tex")
 def import_tex(
     source: Path = typer.Option(..., exists=True, dir_okay=False),
+    locators: Path = typer.Option(..., exists=True, dir_okay=False),
     citation_key: str = typer.Option(...),
     licence: str = typer.Option(...),
     sha256_digest: str = typer.Option(..., "--sha256"),
@@ -115,6 +130,13 @@ def import_tex(
     seed = next((s for s in seeds if s["citation_key"] == citation_key), None)
     if seed is None:
         raise typer.BadParameter("citation key must be registered in literature-seeds.json")
+    if (
+        seed.get("license_status") != "extractable_licensed"
+        or seed.get("source_format") != "tex"
+        or licence != seed.get("license_id")
+        or sha256_digest != seed.get("sha256")
+    ):
+        raise typer.BadParameter("source must have a matching registered extractable TeX license and digest")
     if licence not in {"CC-BY-4.0", "CC0-1.0", "OWN"}:
         raise typer.BadParameter("unsupported licence")
     raw = source.read_bytes()
@@ -124,16 +146,25 @@ def import_tex(
         raw.decode("utf-8"),
         paper_id=citation_key,
         file=source.name,
-        url="https://doi.org/" + seed["doi"],
+        url=seed["source_url"],
         licence=licence,
         source_sha256=sha256_digest,
     )
     if not records:
         raise typer.BadParameter("no display formulas found")
+    locator_map = json.loads(locators.read_text(encoding="utf-8"))
+    imported = []
+    for record in records:
+        row = record.to_dict()
+        row["locator"] = locator_map.get(str(record.source.line))
+        imported.append(row)
     existing = [row for row in literature_rows() if row["source"]["paper_id"] != citation_key]
-    validate_literature(existing + [r.to_dict() for r in records], seeds)
-    merged = sorted([FormulaRecord.from_dict(row) for row in existing] + records, key=lambda r: r.record_id)
-    atomic_write(TRACE / "literature.jsonl", records_to_jsonl(merged))
+    validate_literature(existing + imported, seeds)
+    merged = sorted(existing + imported, key=lambda row: row["record_id"])
+    atomic_write(
+        TRACE / "literature.jsonl",
+        "".join(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in merged),
+    )
     typer.echo(f"Imported {len(records)} candidate formulas for {citation_key}; review required.")
 
 
