@@ -1,0 +1,22 @@
+{
+  "schema_version": "fetch-manifest/v1",
+  "paper_slug": "graph-multiset-expansion",
+  "entries": [
+    {
+      "source_id": "pshenitsyn2025",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/LIPIcs.ICALP.2025.170/LIPIcs.ICALP.2025.170.pdf",
+      "sha256": "f3099b56e6887dc6273e870a0e2603a7097ad77e74d9d13ee6a373a5feff6063",
+      "license_kind": "cc-by-4.0",
+      "local_path": "pdf/pshenitsyn2025.pdf",
+      "allow_rag": true
+    },
+    {
+      "source_id": "campbell-plump2021",
+      "url": "https://eprints.whiterose.ac.uk/176055/7/CampbellPlump.TCS.21.pdf",
+      "sha256": "be7d762fb8b63b4fdc6baa231dfa726bec8a8a30fddfb557c5fc12fe241f2290",
+      "license_kind": "cc-by-4.0",
+      "local_path": "pdf/campbell-plump2021.pdf",
+      "allow_rag": true
+    }
+  ]
+}
