@@ -161,5 +161,22 @@ After identifying the two possible final anchors, the labels and port-labelled
 edge multisets agree. This condition is sufficient, not necessary.
 
 The [CSO note](../docs/cso-anchor-coherent-composition.md) gives the argument
-and bounded Python witnesses. The same-target statement has no Lean proof
-yet and is separate from the distinct-target theorem.
+and bounded Python witnesses. Lean now proves the indexed-edge result after
+identifying the two final anchors, and the pointwise guard-budget arithmetic.
+These statements model fixed routing on a common carrier. They do not verify
+Python mutation or establish arbitrary same-target confluence.
+
+For anchor multiplicities, let M be the original count, g and h the two
+guard counts, and i and j the two inserted-anchor counts. If g + h ≤ M,
+the final anchor count in either order is
+
+<!-- eq:CH4-E04 -->
+$$
+M - g - h + i + j
+$$
+
+The guard-sum condition ensures the second guard succeeds even if the first
+insertion contributes no labels. Other inserted vertices keep their labels.
+The edge theorem compares indexed origins and preserves ports. A fresh
+canonical anchor name is needed when interpreting identification as graph
+isomorphism.

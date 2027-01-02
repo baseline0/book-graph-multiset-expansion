@@ -34,7 +34,12 @@ labelled vertices and edge multiset result after identifying anchors.
 The bounded [Python test](../tests/unit/test_anchor_coherent_composition.py)
 checks both orders on 153 small host edge multisets, including loops,
 parallel edges and anchor self-incidences. It exercises the implementation;
-it is not a Lean proof of Python equivalence. The existing distinct-target
-Lean result does not prove this same-target statement. The conditions are
+it is not a Lean proof of Python equivalence. Lean now proves the indexed-edge equality after identifying anchors
+(`BookProofs.same_target_edges_coherent`) and the pointwise guard-budget
+and count equality (`BookProofs.residual_steps_coherent`). The common
+carrier and fixed routing are assumptions of the model. Fresh canonical names
+and disjoint allocation are needed to interpret the comparison as an
+isomorphism. The proof does not verify Python mutation or construct a
+bijection of concrete Python objects. The conditions are
 sufficient and deliberately restrictive. More general routing requires an
 explicit composition law and remains open.

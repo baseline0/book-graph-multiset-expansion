@@ -58,3 +58,14 @@ Boundary rewiring is tested in Python; no Lean rewiring theorem is claimed.
 
 - python: [`expand_with_tentacles`](../examples/hybrid_hrg_expansion.py#L52)
 - tests: [`test_hybrid_expansion_reconnects_tentacles_and_conserves_multiset`](../tests/unit/test_hybrid_hrg_expansion.py#L21)
+
+## CH4-E04
+
+[Equation](../book/04-graph-grammars.md#L174)
+
+Fixed anchor-coherent routing and joint guard budget; edge equality after anchor identification. Lean does not verify Python mutation or arbitrary confluence.
+
+- python: [`expand_with_tentacles`](../examples/hybrid_hrg_expansion.py#L52)
+- lean: [`residual_steps_coherent`](../lean/BookProofs/AnchorCoherence.lean#L83)
+- lean: [`same_target_edges_coherent`](../lean/BookProofs/AnchorCoherence.lean#L93)
+- tests: [`test_anchor_coherent_rules_commute_under_residual_following`](../tests/unit/test_anchor_coherent_composition.py#L10)
