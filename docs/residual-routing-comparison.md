@@ -12,8 +12,11 @@ live in the ignored `working/` directory. The initial attempt failed because
 succeeded. Direct `tool-rag` searches returned both expected sources for
 their respective queries.
 
-The tag is a floating model alias. The receipt does not pin the underlying
-Ollama model digest, so it does not establish byte-reproducible embeddings.
+The tag is a floating model alias. Immediately after the run, the local
+Ollama tags endpoint reported digest
+`0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f`
+for that tag. The receipt itself does not pin the digest, so this observation
+does not establish byte-reproducible embeddings.
 Retrieval supports navigation to sources; it does not verify a mathematical
 claim. Closed Courcelle and Ehrig monographs remain attribution-only.
 
