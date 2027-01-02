@@ -43,3 +43,13 @@ isomorphism. The proof does not verify Python mutation or construct a
 bijection of concrete Python objects. The conditions are
 sufficient and deliberately restrictive. More general routing requires an
 explicit composition law and remains open.
+
+## Bounded Python–Lean correspondence
+
+`just check-anchor-correspondence` builds Lean and compares the actual
+Python rewrite's guard success and final residual count against the Lean
+`residualStep` model in both orders. It enumerates counts from 0 through
+3 with a joint guard budget, one label and a single inserted anchor per
+rule. This check does not establish general implementation equivalence,
+port routing correspondence or unrestricted confluence. The separate
+153-case Python test exercises bounded edge routing.

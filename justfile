@@ -82,3 +82,7 @@ trace-lean-pilot:
 
 # Run the book gates and the sibling math-trace check used by CI.
 check-with-trace: check trace-check
+
+# Compare bounded Python residual-anchor counts with the Lean model.
+check-anchor-correspondence: lean-check
+    uv run python -m scripts.check_anchor_correspondence
