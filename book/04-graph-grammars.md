@@ -150,3 +150,16 @@ edge lists can differ.
 The [CSO packet](../docs/cso-distinct-commutation.md) records the indexed-edge
 and fixed-vertex-patch Lean results, the finite Python witnesses and the
 collision counterexample. Same-vertex confluence remains open.
+
+#### A sufficient same-target routing policy
+
+If the second rewrite follows the residual anchor, commutation can be recovered
+under a restrictive routing policy. Require the original label to contain the
+sum of both guards, disjoint fresh allocations, and both rules to route every
+relevant host or inserted-anchor port back to their respective anchor.
+After identifying the two possible final anchors, the labels and port-labelled
+edge multisets agree. This condition is sufficient, not necessary.
+
+The [CSO note](../docs/cso-anchor-coherent-composition.md) gives the argument
+and bounded Python witnesses. The same-target statement has no Lean proof
+yet and is separate from the distinct-target theorem.
