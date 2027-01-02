@@ -1,0 +1,117 @@
+{
+  "content": {
+    "axioms": [
+      "propext"
+    ],
+    "declaration": "BookProofs.same_target_edges_coherent",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.AnchorCoherence",
+    "origin_module": "BookProofs.AnchorCoherence",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "818a3637a1dc722cb402cdc3817441f67e2b54c2",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "31df7b7cb27d5c1d42d36bf66d9a5b173b8799ef02f6c92048518cf56dea0e64",
+    "statement": "@BookProofs.same_target_edges_coherent : \u2200 {V E F G P : Type} [inst : DecidableEq V] (v a b z : V),\n  a \u2260 v \u2192\n    b \u2260 v \u2192\n      \u2200 (old : E \u2192 BookProofs.PortEdge V P) (insP : F \u2192 BookProofs.PortEdge V P) (insQ : G \u2192 BookProofs.PortEdge V P)\n        (i : (E \u2295 F) \u2295 G),\n        BookProofs.mapPortEdge (BookProofs.identifyAnchors a b z)\n            (BookProofs.expandEdges a (fun x => b) (BookProofs.expandEdges v (fun x => a) old insP) insQ i) =\n          BookProofs.mapPortEdge (BookProofs.identifyAnchors a b z)\n            (BookProofs.expandEdges b (fun x => a) (BookProofs.expandEdges v (fun x => b) old insQ) insP\n              (BookProofs.swapOrigins i))",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "2d1dc773be7d6c141086ac770af2f090d6415a5fabfb2922e754c67d44255202",
+  "generated_at": "2027-01-02T13:47:28.387045+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "818a3637a1dc722cb402cdc3817441f67e2b54c2\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (6 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "@BookProofs.same_target_edges_coherent : \u2200 {V E F G P : Type} [inst : DecidableEq V] (v a b z : V),\n  a \u2260 v \u2192\n    b \u2260 v \u2192\n      \u2200 (old : E \u2192 BookProofs.PortEdge V P) (insP : F \u2192 BookProofs.PortEdge V P) (insQ : G \u2192 BookProofs.PortEdge V P)\n        (i : (E \u2295 F) \u2295 G),\n        BookProofs.mapPortEdge (BookProofs.identifyAnchors a b z)\n            (BookProofs.expandEdges a (fun x => b) (BookProofs.expandEdges v (fun x => a) old insP) insQ i) =\n          BookProofs.mapPortEdge (BookProofs.identifyAnchors a b z)\n            (BookProofs.expandEdges b (fun x => a) (BookProofs.expandEdges v (fun x => b) old insQ) insP\n              (BookProofs.swapOrigins i))\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.same_target_edges_coherent' depends on axioms: [propext]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "818a3637a1dc722cb402cdc3817441f67e2b54c2\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

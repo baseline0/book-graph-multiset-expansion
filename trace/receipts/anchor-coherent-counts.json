@@ -1,0 +1,119 @@
+{
+  "content": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration": "BookProofs.residual_steps_coherent",
+    "declaration_kind": "theorem",
+    "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "module": "BookProofs.AnchorCoherence",
+    "origin_module": "BookProofs.AnchorCoherence",
+    "project_dirty": false,
+    "reason": null,
+    "revision": "818a3637a1dc722cb402cdc3817441f67e2b54c2",
+    "schema_version": 1,
+    "scope": "Imported declaration and its axiom dependencies; no prose equivalence check.",
+    "source_sha256": "31df7b7cb27d5c1d42d36bf66d9a5b173b8799ef02f6c92048518cf56dea0e64",
+    "statement": "BookProofs.residual_steps_coherent : \u2200 (m gp gq ip iq : Nat),\n  gp + gq \u2264 m \u2192\n    gq \u2264 BookProofs.residualStep m gp ip \u2227\n      gp \u2264 BookProofs.residualStep m gq iq \u2227\n        BookProofs.residualStep (BookProofs.residualStep m gp ip) gq iq =\n          BookProofs.residualStep (BookProofs.residualStep m gq iq) gp ip",
+    "status": "verified",
+    "steps": [
+      {
+        "exit_code": 0,
+        "step": "version"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree"
+      },
+      {
+        "exit_code": 0,
+        "step": "build"
+      },
+      {
+        "exit_code": 0,
+        "step": "replay"
+      },
+      {
+        "exit_code": 0,
+        "step": "kind"
+      },
+      {
+        "exit_code": 0,
+        "step": "statement"
+      },
+      {
+        "exit_code": 0,
+        "step": "axioms"
+      },
+      {
+        "exit_code": 0,
+        "step": "revision_after"
+      },
+      {
+        "exit_code": 0,
+        "step": "worktree_after"
+      }
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0"
+  },
+  "content_digest": "f75813f3b5b0416d85a2f105fe975b2a18e94cd0943a6104c7ace7b5f1801b7f",
+  "generated_at": "2027-01-02T13:47:52.649823+00:00",
+  "logs": [
+    {
+      "stderr": "",
+      "stdout": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "step": "version"
+    },
+    {
+      "stderr": "",
+      "stdout": "818a3637a1dc722cb402cdc3817441f67e2b54c2\n",
+      "step": "revision"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree"
+    },
+    {
+      "stderr": "",
+      "stdout": "Build completed successfully (6 jobs).\n",
+      "step": "build"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "replay"
+    },
+    {
+      "stderr": "",
+      "stdout": "TRACE_THEOREM\n",
+      "step": "kind"
+    },
+    {
+      "stderr": "",
+      "stdout": "BookProofs.residual_steps_coherent : \u2200 (m gp gq ip iq : Nat),\n  gp + gq \u2264 m \u2192\n    gq \u2264 BookProofs.residualStep m gp ip \u2227\n      gp \u2264 BookProofs.residualStep m gq iq \u2227\n        BookProofs.residualStep (BookProofs.residualStep m gp ip) gq iq =\n          BookProofs.residualStep (BookProofs.residualStep m gq iq) gp ip\n",
+      "step": "statement"
+    },
+    {
+      "stderr": "",
+      "stdout": "'BookProofs.residual_steps_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "step": "axioms"
+    },
+    {
+      "stderr": "",
+      "stdout": "818a3637a1dc722cb402cdc3817441f67e2b54c2\n",
+      "step": "revision_after"
+    },
+    {
+      "stderr": "",
+      "stdout": "",
+      "step": "worktree_after"
+    }
+  ]
+}

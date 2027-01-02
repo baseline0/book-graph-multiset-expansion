@@ -5,5 +5,19 @@
     "module": "BookProofs.Conservation",
     "declaration": "BookProofs.expansion_preserves_total_label",
     "scope": "Exact replacement with target label equal to rule lhs. The formal model does not prove tentacle rewiring or residual-label handling."
+  },
+  {
+    "equation_id": "CH4-E04",
+    "receipt": "trace/receipts/anchor-coherent-edges.json",
+    "module": "BookProofs.AnchorCoherence",
+    "declaration": "BookProofs.same_target_edges_coherent",
+    "scope": "Indexed edge equality after identifying residual anchors on a fixed common carrier."
+  },
+  {
+    "equation_id": "CH4-E04",
+    "receipt": "trace/receipts/anchor-coherent-counts.json",
+    "module": "BookProofs.AnchorCoherence",
+    "declaration": "BookProofs.residual_steps_coherent",
+    "scope": "Pointwise guard eligibility and equal final counts under the joint guard budget."
   }
 ]
